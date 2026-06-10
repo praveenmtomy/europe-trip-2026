@@ -1,0 +1,3101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Europe Trip 2026 ✈️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --gold: #c9a84c;
+    --gold-light: #f0d080;
+    --cream: #fdf6e3;
+    --rust: #c45c26;
+    --sage: #5a7a5a;
+    --sky: #4a8fa8;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --muted: #6b7280;
+    --border: #e5e0d5;
+    --shadow: 0 4px 24px rgba(10,22,40,0.10);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    max-width: 480px;
+    margin: 0 auto;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  .app-header {
+    background: var(--navy);
+    color: white;
+    padding: 20px 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .header-top h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+  .header-top .flag-row {
+    font-size: 22px;
+    letter-spacing: 2px;
+  }
+  .header-subtitle {
+    font-size: 11px;
+    color: var(--gold-light);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  /* ── TABS ── */
+  .tab-bar {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid rgba(255,255,255,0.1);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tab-bar::-webkit-scrollbar { display:none; }
+  .tab-btn {
+    flex: 0 0 auto;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.5);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 10px 14px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap;
+    transition: all .2s;
+    letter-spacing: 0.5px;
+  }
+  .tab-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ── SCREENS ── */
+  .screen { display:none; padding: 0 0 80px; }
+  .screen.active { display:block; }
+
+  /* ── OVERVIEW MAP ── */
+  .route-map-section {
+    background: var(--navy);
+    padding: 20px;
+    color: white;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .section-sub {
+    font-size: 12px;
+    color: var(--gold-light);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .route-visual {
+    background: linear-gradient(135deg, #0d2137 0%, #1a3a5c 100%);
+    border-radius: 16px;
+    padding: 20px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .route-visual::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -20%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .route-stop {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    position: relative;
+    padding-bottom: 6px;
+  }
+  .route-stop:last-child { padding-bottom: 0; }
+  .route-stop:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 28px;
+    bottom: -6px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.3));
+  }
+  .stop-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    background: var(--navy);
+    flex-shrink: 0;
+    position: relative;
+    z-index:1;
+  }
+  .stop-dot.transit { border-color: rgba(201,168,76,0.4); background: rgba(255,255,255,0.05); }
+  .stop-info {
+    padding-top: 4px;
+  }
+  .stop-city {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+    line-height: 1.2;
+  }
+  .stop-dates {
+    font-size: 11px;
+    color: var(--gold);
+    margin-top: 1px;
+  }
+  .stop-notes {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  /* ── STAT CARDS ── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 16px 20px;
+  }
+  .stat-card {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .stat-icon { font-size: 28px; margin-bottom: 6px; }
+  .stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--navy);
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  /* ── COUNTRY CARDS ── */
+  .country-cards {
+    padding: 0 20px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .country-card {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background: white;
+  }
+  .country-header {
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .country-flag { font-size: 28px; }
+  .country-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .country-dates {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .country-highlights {
+    padding: 0 16px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .highlight-tag {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 11px;
+    padding: 4px 10px;
+    color: var(--text);
+  }
+  .country-map-link {
+    display: block;
+    background: var(--navy);
+    color: var(--gold);
+    text-align: center;
+    padding: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  /* ── SECTION DIVIDER ── */
+  .section-divider {
+    padding: 16px 20px 8px;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+  }
+
+  /* ── ITINERARY ── */
+  .day-list { padding: 0 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+
+  .day-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .day-card:active { transform: scale(0.98); }
+
+  .day-card-header {
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+  }
+  .day-num-badge {
+    background: var(--navy);
+    color: var(--gold);
+    border-radius: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 900;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .day-card-meta { flex: 1; }
+  .day-card-city {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+  .day-card-date {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .day-card-expand {
+    font-size: 20px;
+    color: var(--gold);
+    transition: transform .3s;
+  }
+  .day-card.open .day-card-expand { transform: rotate(180deg); }
+
+  .day-card-preview {
+    padding: 0 16px 12px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+    border-top: 1px solid var(--border);
+  }
+
+  .day-detail {
+    display: none;
+    border-top: 1px solid var(--border);
+    background: #fafaf8;
+  }
+  .day-card.open .day-detail { display: block; }
+
+  /* ── ACTIVITY BLOCKS ── */
+  .activity-block {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 12px;
+  }
+  .activity-block:last-child { border-bottom: none; }
+  .activity-time {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gold);
+    min-width: 48px;
+    padding-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .activity-content { flex: 1; }
+  .activity-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.4;
+  }
+  .activity-desc {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+  .activity-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .tag {
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .tag-cost { background: #fef3c7; color: #92400e; }
+  .tag-transport { background: #dbeafe; color: #1e40af; }
+  .tag-link { background: #d1fae5; color: #065f46; cursor: pointer; }
+  .tag-weather { background: #ede9fe; color: #5b21b6; }
+  .tag-tip { background: #fee2e2; color: #991b1b; }
+
+  .activity-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    padding-top: 2px;
+    width: 28px;
+    text-align: center;
+  }
+
+  /* ── WEATHER BLOCK ── */
+  .weather-strip {
+    background: linear-gradient(135deg, var(--sky), #2d6e8a);
+    color: white;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .weather-icon { font-size: 32px; }
+  .weather-info { flex:1; }
+  .weather-temp {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .weather-desc { font-size: 12px; opacity:0.85; }
+  .outfit-hint {
+    font-size: 11px;
+    background: rgba(255,255,255,0.2);
+    padding: 8px 12px;
+    border-radius: 10px;
+    line-height: 1.4;
+  }
+
+  /* ── HOTEL STRIP ── */
+  .hotel-strip {
+    background: var(--navy);
+    color: white;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+  }
+  .hotel-strip a {
+    color: var(--gold);
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 11px;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  /* ── TRAIN INFO ── */
+  .train-card {
+    background: linear-gradient(135deg, #1a3a5c, #0d2137);
+    color: white;
+    border-radius: 12px;
+    margin: 12px 16px;
+    padding: 14px;
+  }
+  .train-header {
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .train-route {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .train-arrow { color: var(--gold); font-size: 16px; }
+  .train-details {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.7);
+  }
+  .train-details span { display: flex; align-items: center; gap: 4px; }
+
+  /* ── SEATS ── */
+  .seats-section {
+    padding: 10px 16px 12px;
+    background: #f8f8f6;
+  }
+  .seats-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .seats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .seat-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+  .seat-name { font-weight: 600; color: var(--navy); }
+  .seat-num { color: var(--muted); }
+
+  /* ── FLIGHTS ── */
+  .flight-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    margin: 0 16px 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .flight-header {
+    background: var(--navy);
+    color: white;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .flight-header .fn { font-size: 12px; color: var(--gold); font-weight: 700; letter-spacing: 1px; }
+  .flight-header .fr { font-size: 14px; font-weight: 600; }
+  .flight-row {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+  .flight-row:last-child { border-bottom: none; }
+  .fl-point { text-align: center; }
+  .fl-time { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--navy); }
+  .fl-city { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .fl-mid { text-align: center; }
+  .fl-dur { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .fl-line { display: flex; align-items: center; gap: 4px; }
+  .fl-line-bar { flex:1; height: 1px; background: var(--border); }
+  .fl-line-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+
+  .seat-table { width:100%; border-collapse: collapse; font-size: 12px; }
+  .seat-table th { background: #f5f2eb; padding: 6px 10px; text-align: left; font-size: 10px; font-weight: 600; color: var(--muted); letter-spacing:1px; text-transform: uppercase; }
+  .seat-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  .seat-table tr:last-child td { border-bottom: none; }
+  .seat-table .name { font-weight: 600; color: var(--navy); }
+
+  /* ── HOTELS LIST ── */
+  .hotel-list { padding: 0 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .hotel-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .hotel-card-header {
+    background: linear-gradient(135deg, var(--navy), #1a3a5c);
+    color: white;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hotel-emoji { font-size: 24px; }
+  .hotel-title { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; }
+  .hotel-dates { font-size: 11px; color: var(--gold-light); margin-top: 2px; }
+  .hotel-body { padding: 14px 16px; }
+  .hotel-detail-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 4px 0;
+  }
+  .hotel-detail-row strong { color: var(--text); }
+  .hotel-book-btn {
+    display: block;
+    background: var(--gold);
+    color: var(--navy);
+    text-align: center;
+    padding: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-transform: uppercase;
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+
+  /* ── INFO SCREEN ── */
+  .info-section { padding: 0 16px 20px; }
+  .info-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .info-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-size: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 8px;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-row .label { color: var(--muted); flex-shrink: 0; }
+  .info-row .value { font-weight: 500; text-align: right; }
+
+  /* ── BOTTOM NAV ── */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    background: var(--navy);
+    display: flex;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    z-index: 200;
+  }
+  .nav-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 4px 8px;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.45);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color .2s;
+    letter-spacing: 0.5px;
+    gap: 3px;
+  }
+  .nav-btn .nav-icon { font-size: 20px; }
+  .nav-btn.active { color: var(--gold); }
+
+  /* ── HELPERS ── */
+  .padded { padding: 0 20px; }
+  .mt8 { margin-top: 8px; }
+  .gold { color: var(--gold); }
+  .scroll-x { overflow-x: auto; }
+  a { color: inherit; }
+
+  /* ── SCREEN: OVERVIEW section header ── */
+  .over-section-hdr {
+    padding: 20px 20px 8px;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  /* ── day header colour bands ── */
+  .band-france   { background: linear-gradient(135deg,#002395,#ED2939); }
+  .band-swiss    { background: linear-gradient(135deg,#D52B1E,#D52B1E); }
+  .band-austria  { background: linear-gradient(135deg,#ED2939,#ED2939); }
+  .band-germany  { background: linear-gradient(135deg,#000,#DD0000); }
+  .band-netherlands { background: linear-gradient(135deg,#AE1C28,#21468B); }
+  .band-uk       { background: linear-gradient(135deg,#012169,#C8102E); }
+  .band-transit  { background: linear-gradient(135deg,#374151,#6b7280); }
+
+  .day-band {
+    height: 4px;
+    width: 100%;
+  }
+
+  /* Quick jump button */
+  .today-btn {
+    display: block;
+    margin: 12px 16px;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── WORLD MAP ── */
+  .map-container {
+    background: var(--navy);
+    padding: 16px;
+    position: relative;
+  }
+  .map-wrap {
+    background: linear-gradient(160deg,#0d2137 0%,#1a3a5c 100%);
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+  }
+  .map-wrap svg { display:block; width:100%; height:auto; }
+  .map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 0 4px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.75);
+  }
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── BUDGET TRACKER ── */
+  .budget-screen { padding: 0 16px 80px; }
+  .budget-header-card {
+    background: linear-gradient(135deg, #0a1628, #1a3a5c);
+    border-radius: 16px;
+    padding: 20px;
+    color: white;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .budget-header-card::after {
+    content: '💰';
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 48px;
+    opacity: 0.2;
+  }
+  .budget-total-label { font-size: 11px; color: var(--gold-light); letter-spacing: 1.5px; text-transform: uppercase; }
+  .budget-total-val { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 900; color: var(--gold); margin: 4px 0 2px; }
+  .budget-total-sub { font-size: 12px; color: rgba(255,255,255,0.6); }
+  .budget-progress-wrap { margin-top: 14px; }
+  .budget-progress-label { display:flex; justify-content:space-between; font-size:11px; color:rgba(255,255,255,0.6); margin-bottom:5px; }
+  .budget-bar-bg { background: rgba(255,255,255,0.15); border-radius: 99px; height: 8px; }
+  .budget-bar-fill { background: linear-gradient(90deg, var(--gold), #f0d080); border-radius: 99px; height: 8px; transition: width .6s ease; }
+
+  .budget-section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 16px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .expense-card {
+    background: white;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+  }
+  .expense-header {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .expense-icon { font-size: 22px; flex-shrink:0; }
+  .expense-meta { flex: 1; }
+  .expense-name { font-size: 13px; font-weight: 600; color: var(--navy); }
+  .expense-cat { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .expense-amount { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--navy); flex-shrink:0; }
+  .expense-pp { font-size: 10px; color: var(--muted); text-align:right; }
+
+  .expense-bar-row { padding: 0 14px 12px; }
+  .expense-mini-bar { background: #f0ede6; border-radius:99px; height:5px; overflow:hidden; }
+  .expense-mini-fill { height:5px; border-radius:99px; }
+
+  /* Add expense form */
+  .add-expense-card {
+    background: white;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 16px;
+    border: 2px dashed var(--border);
+    margin-bottom: 10px;
+  }
+  .add-expense-card h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .form-row { display:flex; gap:8px; margin-bottom:8px; }
+  .form-input {
+    flex:1;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--cream);
+    outline: none;
+  }
+  .form-input:focus { border-color: var(--gold); }
+  .form-select {
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--text);
+    background: var(--cream);
+    outline: none;
+  }
+  .add-btn {
+    width:100%;
+    background: var(--navy);
+    color: var(--gold);
+    border: none;
+    border-radius: 8px;
+    padding: 11px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+  }
+  .del-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px;
+    color: #d1d5db;
+    flex-shrink:0;
+  }
+  .del-btn:hover { color: #ef4444; }
+
+  /* Category colour pills */
+  .cat-flight   { background:#dbeafe; color:#1e40af; }
+  .cat-hotel    { background:#d1fae5; color:#065f46; }
+  .cat-tour     { background:#fef3c7; color:#92400e; }
+  .cat-food     { background:#fce7f3; color:#9d174d; }
+  .cat-transport{ background:#ede9fe; color:#5b21b6; }
+  .cat-shopping { background:#fee2e2; color:#991b1b; }
+  .cat-other    { background:#f3f4f6; color:#374151; }
+  .cat-pill {
+    font-size:10px;
+    padding:2px 7px;
+    border-radius:20px;
+    font-weight:600;
+    display:inline-block;
+    margin-top:3px;
+  }
+  .bar-flight   { background:#3b82f6; }
+  .bar-hotel    { background:#10b981; }
+  .bar-tour     { background:#f59e0b; }
+  .bar-food     { background:#ec4899; }
+  .bar-transport{ background:#8b5cf6; }
+  .bar-shopping { background:#ef4444; }
+  .bar-other    { background:#9ca3af; }
+
+  /* ── PACKING LIST ── */
+  .pack-screen { padding: 0 16px 80px; }
+  .pack-summary {
+    background: linear-gradient(135deg,#0a1628,#1a3a5c);
+    border-radius: 16px;
+    padding: 18px;
+    color: white;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .pack-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 3px solid rgba(201,168,76,0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink:0;
+    position:relative;
+  }
+  .pack-pct { font-family:'Playfair Display',serif; font-size:20px; font-weight:900; color:var(--gold); }
+  .pack-done-label { font-size:9px; color:rgba(255,255,255,0.6); }
+  .pack-summary-text h3 { font-family:'Playfair Display',serif; font-size:16px; font-weight:700; }
+  .pack-summary-text p { font-size:12px; color:rgba(255,255,255,0.65); margin-top:3px; }
+
+  .pack-category {
+    background: white;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+  }
+  .pack-cat-header {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    background: #fafaf8;
+  }
+  .pack-cat-icon { font-size: 20px; }
+  .pack-cat-name { font-size: 14px; font-weight: 700; color: var(--navy); flex:1; }
+  .pack-cat-progress { font-size: 11px; color: var(--muted); }
+  .pack-cat-chevron { color: var(--gold); font-size: 16px; transition: transform .3s; }
+  .pack-category.open .pack-cat-chevron { transform: rotate(180deg); }
+  .pack-items { display:none; }
+  .pack-category.open .pack-items { display:block; }
+
+  .pack-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-top: 1px solid var(--border);
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .pack-item:active { background: #f8f5ef; }
+  .pack-checkbox {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all .2s;
+    font-size: 13px;
+  }
+  .pack-item.checked .pack-checkbox {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: white;
+  }
+  .pack-item-label {
+    font-size: 13px;
+    color: var(--text);
+    flex: 1;
+    transition: color .2s;
+  }
+  .pack-item.checked .pack-item-label {
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+  .pack-item-note {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .pack-item-important { color: var(--rust); font-size: 14px; flex-shrink:0; }
+
+  .pack-reset-btn {
+    width:100%;
+    margin-top: 12px;
+    background: white;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    margin-bottom: 8px;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="app-header">
+  <div class="header-top">
+    <div>
+      <div class="header-subtitle">Summer 2026</div>
+      <h1>Europe Trip ✈️</h1>
+    </div>
+    <div class="flag-row">🇫🇷🇨🇭🇦🇹🇩🇪🇳🇱🇬🇧</div>
+  </div>
+  <nav class="tab-bar">
+    <button class="tab-btn active" onclick="showTab('overview')">🗺 Overview</button>
+    <button class="tab-btn" onclick="showTab('itinerary')">📅 Days</button>
+    <button class="tab-btn" onclick="showTab('trains')">🚂 Trains</button>
+    <button class="tab-btn" onclick="showTab('flights')">✈️ Flights</button>
+    <button class="tab-btn" onclick="showTab('hotels')">🏨 Hotels</button>
+    <button class="tab-btn" onclick="showTab('budget')">💰 Budget</button>
+    <button class="tab-btn" onclick="showTab('currency')">💱 Rates</button>
+    <button class="tab-btn" onclick="showTab('packing')">🧳 Pack</button>
+    <button class="tab-btn" onclick="showTab('info')">ℹ️ Info</button>
+  </nav>
+</header>
+
+<!-- ══════════════════════════════════ -->
+<!--  SCREEN: OVERVIEW                 -->
+<!-- ══════════════════════════════════ -->
+<section id="screen-overview" class="screen active">
+
+  <!-- ── INTERACTIVE MAP ── -->
+  <div style="background:var(--navy);padding:16px 16px 8px;">
+    <div class="section-sub" style="color:var(--gold-light);margin-bottom:6px;">Our Journey — Tap city dots for details</div>
+    <div style="display:flex;gap:6px;margin-bottom:10px;">
+      <button id="btnWorld" onclick="setView('world')" style="flex:1;padding:9px;border-radius:8px;border:none;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;cursor:pointer;background:var(--gold);color:var(--navy);">🌏 KL → Europe</button>
+      <button id="btnEurope" onclick="setView('europe')" style="flex:1;padding:9px;border-radius:8px;border:none;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;cursor:pointer;background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.6);">🗺 Europe Detail</button>
+    </div>
+    <div id="mapOuter" style="border-radius:14px;overflow:hidden;position:relative;touch-action:none;user-select:none;height:390px;background:#091b2e;">
+      <svg id="mapSVG" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="display:block;cursor:grab;" viewBox="-30 10 920 580">
+        <defs>
+          <radialGradient id="oceanG" cx="40%" cy="35%" r="75%"><stop offset="0%" stop-color="#0d3050"/><stop offset="100%" stop-color="#050e1a"/></radialGradient>
+          <filter id="cg" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="sg" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <marker id="ag" markerWidth="9" markerHeight="9" refX="4.5" refY="4.5" orient="auto"><path d="M0,1.5 L8,4.5 L0,7.5Z" fill="#c9a84c" opacity="0.9"/></marker>
+          <marker id="at" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7Z" fill="#f0d080"/></marker>
+        </defs>
+        <rect width="900" height="600" fill="url(#oceanG)"/>
+        <!-- grid -->
+        <g stroke="rgba(255,255,255,0.035)" stroke-width="0.6" fill="none">
+          <line x1="-30" y1="120" x2="870" y2="120"/><line x1="-30" y1="240" x2="870" y2="240"/><line x1="-30" y1="360" x2="870" y2="360"/><line x1="-30" y1="480" x2="870" y2="480"/>
+          <line x1="75" y1="0" x2="75" y2="600"/><line x1="225" y1="0" x2="225" y2="600"/><line x1="375" y1="0" x2="375" y2="600"/><line x1="525" y1="0" x2="525" y2="600"/><line x1="675" y1="0" x2="675" y2="600"/>
+        </g>
+        <!-- ── BACKGROUND LANDMASSES ── -->
+        <!-- Australia -->
+        <path d="M676,362 C684,350 698,340 714,336 C730,332 748,334 760,342 C772,350 778,364 776,378 C774,392 764,404 750,410 C734,416 716,414 702,406 C688,398 678,386 676,374Z" fill="#1a3020" stroke="rgba(255,255,255,0.15)" stroke-width="0.8"/>
+        <!-- Tasmania -->
+        <ellipse cx="748" cy="420" rx="8" ry="6" fill="#1a3020" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+        <!-- New Zealand -->
+        <path d="M798,374 C802,368 808,366 812,370 C816,374 814,382 808,386 C802,390 796,386 796,380Z" fill="#1a3020" stroke="rgba(255,255,255,0.08)" stroke-width="0.4"/>
+        <!-- SE Asia / Malay -->
+        <path d="M666,248 C674,240 686,236 696,240 C704,244 706,254 700,262 C694,270 682,272 672,268 C662,264 658,256 666,248Z" fill="#1a3020" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+        <path d="M680,272 C682,280 680,290 676,296 C672,288 670,278 672,270Z" fill="#1a3020" stroke="rgba(255,255,255,0.07)" stroke-width="0.4"/>
+        <!-- Borneo -->
+        <path d="M706,254 C716,248 728,248 736,256 C742,262 738,274 728,278 C718,282 706,276 704,266Z" fill="#1a3020" stroke="rgba(255,255,255,0.07)" stroke-width="0.4"/>
+        <!-- India -->
+        <path d="M596,192 C606,184 622,180 634,186 C646,192 650,206 646,220 C642,234 630,244 616,248 C602,252 590,244 586,230 C582,216 586,200 596,192Z" fill="#1a3020" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+        <!-- Middle East -->
+        <path d="M508,178 C520,170 538,168 550,174 C560,180 562,194 554,204 C546,214 530,218 518,212 C506,206 502,192 508,178Z" fill="#1a3020" stroke="rgba(255,255,255,0.08)" stroke-width="0.4"/>
+        <!-- Africa -->
+        <path d="M396,192 C412,186 432,186 446,196 C458,206 462,224 458,244 C454,264 442,282 426,292 C410,302 392,302 378,292 C364,282 358,262 360,244 C362,224 372,206 384,198Z" fill="#162816" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+        <!-- Russia / N Asia -->
+        <path d="M330,60 C390,50 470,46 550,50 C630,54 700,62 748,70 C776,76 790,84 784,92 C778,100 748,104 710,106 C670,108 620,106 570,104 C520,102 470,104 426,108 C390,110 356,110 334,102 C312,94 314,72 330,60Z" fill="#162816" stroke="rgba(255,255,255,0.07)" stroke-width="0.4"/>
+        <!-- N America -->
+        <path d="M30,82 C58,72 92,68 118,74 C142,80 158,94 162,112 C166,130 154,148 136,158 C118,168 94,170 74,162 C52,154 36,136 28,116 C20,96 24,88 30,82Z" fill="#162816" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+        <!-- Greenland -->
+        <path d="M222,42 C238,36 256,36 264,44 C270,52 266,64 252,68 C238,72 220,66 216,56Z" fill="#162816" stroke="rgba(255,255,255,0.07)" stroke-width="0.4"/>
+        <!-- S America -->
+        <path d="M152,248 C170,240 192,240 204,252 C214,264 214,284 208,304 C202,326 188,346 170,358 C152,370 132,370 120,358 C108,346 106,322 110,300 C114,276 128,256 144,248Z" fill="#162816" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+
+        <!-- ── EUROPE BACKGROUND COUNTRIES ── -->
+        <!-- Scandinavia -->
+        <path d="M342,76 C358,66 378,62 394,68 C406,74 408,88 400,100 C390,112 370,120 350,118 C330,116 322,102 328,88Z" fill="#1c3020" stroke="rgba(255,255,255,0.06)" stroke-width="0.4"/>
+        <path d="M396,66 C410,56 424,58 428,68 C430,78 420,90 408,92 C396,94 388,86 390,76Z" fill="#1c3020" stroke="rgba(255,255,255,0.06)" stroke-width="0.4"/>
+        <path d="M348,118 C350,134 352,148 348,158 C342,150 338,136 338,120Z" fill="#1c3020" stroke="rgba(255,255,255,0.05)" stroke-width="0.3"/>
+        <!-- Finland -->
+        <path d="M400,70 C412,60 428,58 436,66 C442,74 438,90 428,98 C418,106 404,106 398,98 C392,90 392,78 400,70Z" fill="#1c3020" stroke="rgba(255,255,255,0.05)" stroke-width="0.3"/>
+        <!-- Iberia -->
+        <path d="M282,192 C296,182 316,180 328,190 C338,198 338,214 328,226 C316,238 296,244 278,238 C260,232 254,216 260,202Z" fill="#1c3020" stroke="rgba(255,255,255,0.07)" stroke-width="0.4"/>
+        <!-- Italy -->
+        <path d="M352,178 C364,168 380,166 388,176 C394,184 390,200 380,212 C368,226 350,234 338,228 C326,222 326,206 334,194Z" fill="#1c3020" stroke="rgba(255,255,255,0.06)" stroke-width="0.4"/>
+        <ellipse cx="346" cy="250" rx="8" ry="5" fill="#1c3020" stroke="rgba(255,255,255,0.05)" stroke-width="0.3"/>
+        <!-- Balkans -->
+        <path d="M386,168 C400,158 418,158 426,168 C432,178 428,196 416,206 C404,216 388,216 380,206 C374,198 376,178 386,168Z" fill="#1c3020" stroke="rgba(255,255,255,0.06)" stroke-width="0.4"/>
+        <!-- Poland/Baltic -->
+        <path d="M356,122 C374,114 398,112 414,120 C428,128 430,144 420,154 C408,164 388,166 370,158 C352,150 346,134 356,122Z" fill="#1c3020" stroke="rgba(255,255,255,0.06)" stroke-width="0.4"/>
+        <!-- Belgium/Luxembourg -->
+        <path d="M314,150 C322,144 334,142 340,148 C344,154 340,164 330,168 C320,172 310,168 308,160Z" fill="#1c3020" stroke="rgba(255,255,255,0.07)" stroke-width="0.4"/>
+        <!-- Denmark -->
+        <path d="M340,108 C348,102 358,102 362,108 C364,114 358,122 350,124 C342,124 336,118 340,108Z" fill="#1c3020" stroke="rgba(255,255,255,0.06)" stroke-width="0.3"/>
+
+        <!-- ══ VISITED COUNTRIES (vivid, recognisable shapes) ══ -->
+
+        <!-- FRANCE 🇫🇷 — hexagonal shape, quite accurate -->
+        <path id="c_france"
+          d="M286,158 C292,148 304,140 318,136 C330,132 344,134 352,142
+             C360,150 360,164 354,176 C346,190 330,200 314,202
+             C298,204 284,196 278,184 C274,174 280,166 286,158Z
+             M278,184 C270,180 264,174 266,166 C268,160 276,158 286,158Z"
+          fill="#1e4aa0" stroke="#7799ff" stroke-width="1.5" opacity="0.92"/>
+
+        <!-- UK 🇬🇧 — England+Wales body + Scotland -->
+        <path id="c_uk"
+          d="M268,132 C276,120 290,112 304,110 C316,108 326,114 328,126
+             C330,136 322,150 308,158 C294,166 278,166 268,156
+             C260,148 262,140 268,132Z"
+          fill="#0f2870" stroke="#6688ff" stroke-width="1.5" opacity="0.92"/>
+        <!-- Scotland -->
+        <path d="M268,132 C270,118 274,104 278,94 C286,86 298,84 302,92
+             C306,100 298,114 288,122 C280,128 272,132 268,132Z"
+          fill="#0f2870" stroke="#6688ff" stroke-width="1.1"/>
+        <!-- N Ireland -->
+        <path d="M252,118 C258,112 266,112 268,118 C270,124 264,132 256,132
+             C250,130 246,122 252,118Z"
+          fill="#0f2870" stroke="#6688ff" stroke-width="0.8"/>
+
+        <!-- NETHERLANDS 🇳🇱 -->
+        <path id="c_nl"
+          d="M316,134 C324,126 336,122 346,124 C354,126 356,136 350,144
+             C344,152 332,156 320,154 C308,152 308,142 316,134Z"
+          fill="#7a0a16" stroke="#ff3344" stroke-width="1.4" opacity="0.92"/>
+
+        <!-- GERMANY 🇩🇪 — broad central shape -->
+        <path id="c_germany"
+          d="M340,122 C352,112 370,108 386,112 C400,116 408,130 406,146
+             C404,162 390,174 374,178 C356,182 338,174 330,160
+             C322,148 328,132 340,122Z"
+          fill="#1a0e0e" stroke="#cc1111" stroke-width="1.5" opacity="0.92"/>
+
+        <!-- SWITZERLAND 🇨🇭 — compact alpine shape -->
+        <path id="c_swiss"
+          d="M330,176 C338,168 350,164 362,166 C372,168 376,178 372,188
+             C368,198 354,204 342,202 C330,200 322,192 326,182Z"
+          fill="#7a0808" stroke="#ff4444" stroke-width="1.5" opacity="0.95"/>
+
+        <!-- AUSTRIA 🇦🇹 — elongated east-west -->
+        <path id="c_austria"
+          d="M370,168 C380,160 396,156 412,160 C426,164 432,176 426,188
+             C420,200 404,206 388,204 C372,202 362,192 364,180Z"
+          fill="#720808" stroke="#ff4455" stroke-width="1.3" opacity="0.92"/>
+
+        <!-- ── FLIGHT ARCS ── -->
+        <!-- KL → Paris outbound -->
+        <path d="M686,252 Q560,150 352,144"
+          stroke="#c9a84c" stroke-width="2" fill="none"
+          stroke-dasharray="8,6" opacity="0.88"
+          marker-end="url(#ag)"/>
+        <!-- mid-point arrow -->
+        <path d="M536,186 Q490,164 450,154"
+          stroke="#c9a84c" stroke-width="2" fill="none"
+          stroke-dasharray="8,6" opacity="0.88"/>
+        <!-- Return dimmer -->
+        <path d="M300,140 Q470,180 686,258"
+          stroke="rgba(201,168,76,0.28)" stroke-width="1.3" fill="none"
+          stroke-dasharray="5,8"/>
+
+        <!-- ── EURAIL TRAIN ROUTE ── -->
+        <!-- Paris → Interlaken -->
+        <line x1="335" y1="162" x2="344" y2="184" stroke="#f0d080" stroke-width="3" opacity="0.92" marker-end="url(#at)"/>
+        <!-- Interlaken → Zurich -->
+        <line x1="344" y1="184" x2="354" y2="170" stroke="#f0d080" stroke-width="3" opacity="0.92" marker-end="url(#at)"/>
+        <!-- Zurich → Munich -->
+        <path d="M354,170 C366,158 378,158 390,164" stroke="#f0d080" stroke-width="3" fill="none" opacity="0.92" marker-end="url(#at)"/>
+        <!-- Munich → Salzburg -->
+        <line x1="390" y1="164" x2="410" y2="172" stroke="#f0d080" stroke-width="3" opacity="0.92" marker-end="url(#at)"/>
+        <!-- Salzburg → Vienna -->
+        <line x1="410" y1="172" x2="430" y2="162" stroke="#f0d080" stroke-width="3" opacity="0.92" marker-end="url(#at)"/>
+        <!-- Vienna → Munich (return for night train) -->
+        <path d="M428,160 C412,150 400,148 390,158" stroke="#f0d080" stroke-width="2.2" fill="none" opacity="0.7" stroke-dasharray="5,3" marker-end="url(#at)"/>
+        <!-- Munich → Amsterdam (Night Jet) -->
+        <path d="M388,158 C370,140 348,130 326,130" stroke="#f0d080" stroke-width="3" fill="none" opacity="0.92" stroke-dasharray="7,3" marker-end="url(#at)"/>
+        <!-- Amsterdam → London (Eurostar under channel) -->
+        <line x1="324" y1="128" x2="294" y2="138" stroke="#f0d080" stroke-width="3" opacity="0.92" stroke-dasharray="6,4" marker-end="url(#at)"/>
+
+        <!-- ── CITY MARKERS ── -->
+        <!-- Sydney -->
+        <g class="city-dot" data-id="sydney" style="cursor:pointer">
+          <circle cx="722" cy="374" r="9" fill="rgba(240,208,128,0.2)" stroke="#f0d080" stroke-width="1.2"/>
+          <circle cx="722" cy="374" r="6" fill="#c9a84c" stroke="white" stroke-width="1.5"/>
+          <text x="732" y="370" font-size="11" fill="rgba(255,255,255,0.9)" font-weight="600" font-family="DM Sans,sans-serif">Sydney 🏠</text>
+        </g>
+
+        <!-- KL -->
+        <g class="city-dot" data-id="kl" style="cursor:pointer">
+          <circle cx="684" cy="258" r="8" fill="rgba(201,168,76,0.2)" stroke="#c9a84c" stroke-width="1.2"/>
+          <circle cx="684" cy="258" r="5" fill="#c9a84c" stroke="white" stroke-width="1.2"/>
+          <text x="693" y="254" font-size="10.5" fill="rgba(255,255,255,0.85)" font-weight="600" font-family="DM Sans,sans-serif">KL ✈️</text>
+        </g>
+
+        <!-- Paris — ① -->
+        <g class="city-dot" data-id="paris" style="cursor:pointer" filter="url(#sg)">
+          <circle cx="318" cy="162" r="13" fill="rgba(60,100,220,0.2)"/>
+          <circle cx="318" cy="162" r="9" fill="#1e4aa0" stroke="white" stroke-width="1.8"/>
+          <circle cx="318" cy="162" r="7" fill="none" stroke="rgba(120,160,255,0.5)" stroke-width="1">
+            <animate attributeName="r" values="9;18;9" dur="3s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.6;0;0.6" dur="3s" repeatCount="indefinite"/>
+          </circle>
+          <text x="304" y="150" font-size="12" fill="white" font-weight="700" font-family="DM Sans,sans-serif">Paris</text>
+          <rect x="308" y="153" width="20" height="13" rx="6" fill="#c9a84c"/>
+          <text x="318" y="163" font-size="9" fill="#0a1628" font-weight="900" text-anchor="middle" font-family="DM Sans,sans-serif">1</text>
+        </g>
+
+        <!-- Interlaken — ② -->
+        <g class="city-dot" data-id="interlaken" style="cursor:pointer">
+          <circle cx="344" cy="184" r="8" fill="rgba(200,40,40,0.2)" stroke="#ee4444" stroke-width="1.2"/>
+          <circle cx="344" cy="184" r="6" fill="#aa1a1a" stroke="white" stroke-width="1.4"/>
+          <text x="350" y="198" font-size="11" fill="white" font-weight="600" font-family="DM Sans,sans-serif">Interlaken</text>
+          <rect x="334" y="172" width="20" height="13" rx="6" fill="#c9a84c"/>
+          <text x="344" y="182" font-size="9" fill="#0a1628" font-weight="900" text-anchor="middle" font-family="DM Sans,sans-serif">2</text>
+        </g>
+
+        <!-- Zurich — ③ -->
+        <g class="city-dot" data-id="zurich" style="cursor:pointer">
+          <circle cx="354" cy="170" r="8" fill="rgba(200,40,40,0.2)" stroke="#ee4444" stroke-width="1.2"/>
+          <circle cx="354" cy="170" r="6" fill="#aa1a1a" stroke="white" stroke-width="1.4"/>
+          <text x="362" y="165" font-size="11" fill="white" font-weight="600" font-family="DM Sans,sans-serif">Zurich</text>
+          <rect x="344" y="158" width="20" height="13" rx="6" fill="#c9a84c"/>
+          <text x="354" y="168" font-size="9" fill="#0a1628" font-weight="900" text-anchor="middle" font-family="DM Sans,sans-serif">3</text>
+        </g>
+
+        <!-- Munich — ④ -->
+        <g class="city-dot" data-id="munich" style="cursor:pointer">
+          <circle cx="390" cy="164" r="8" fill="rgba(210,60,30,0.2)" stroke="#ee5533" stroke-width="1.2"/>
+          <circle cx="390" cy="164" r="6" fill="#aa2a10" stroke="white" stroke-width="1.4"/>
+          <text x="396" y="178" font-size="11" fill="white" font-weight="600" font-family="DM Sans,sans-serif">Munich</text>
+          <rect x="380" y="152" width="20" height="13" rx="6" fill="#c9a84c"/>
+          <text x="390" y="162" font-size="9" fill="#0a1628" font-weight="900" text-anchor="middle" font-family="DM Sans,sans-serif">6</text>
+        </g>
+
+        <!-- Salzburg — ⑤ -->
+        <g class="city-dot" data-id="salzburg" style="cursor:pointer">
+          <circle cx="410" cy="172" r="8" fill="rgba(210,60,30,0.2)" stroke="#ee5533" stroke-width="1.2"/>
+          <circle cx="410" cy="172" r="6" fill="#aa2a10" stroke="white" stroke-width="1.4"/>
+          <text x="418" y="186" font-size="11" fill="white" font-weight="600" font-family="DM Sans,sans-serif">Salzburg</text>
+          <rect x="400" y="160" width="20" height="13" rx="6" fill="#c9a84c"/>
+          <text x="410" y="170" font-size="9" fill="#0a1628" font-weight="900" text-anchor="middle" font-family="DM Sans,sans-serif">4</text>
+        </g>
+
+        <!-- Vienna — ⑥ -->
+        <g class="city-dot" data-id="vienna" style="cursor:pointer">
+          <circle cx="430" cy="162" r="8" fill="rgba(210,60,30,0.2)" stroke="#ee5533" stroke-width="1.2"/>
+          <circle cx="430" cy="162" r="6" fill="#aa2a10" stroke="white" stroke-width="1.4"/>
+          <text x="436" y="156" font-size="11" fill="white" font-weight="600" font-family="DM Sans,sans-serif">Vienna</text>
+          <rect x="420" y="150" width="20" height="13" rx="6" fill="#c9a84c"/>
+          <text x="430" y="160" font-size="9" fill="#0a1628" font-weight="900" text-anchor="middle" font-family="DM Sans,sans-serif">5</text>
+        </g>
+
+        <!-- Amsterdam — ⑦ -->
+        <g class="city-dot" data-id="amsterdam" style="cursor:pointer">
+          <circle cx="324" cy="128" r="9" fill="rgba(180,10,20,0.25)" stroke="#dd2233" stroke-width="1.3"/>
+          <circle cx="324" cy="128" r="6" fill="#880a14" stroke="white" stroke-width="1.4"/>
+          <text x="310" y="118" font-size="11" fill="white" font-weight="600" font-family="DM Sans,sans-serif">Amsterdam</text>
+          <rect x="314" y="116" width="20" height="13" rx="6" fill="#c9a84c"/>
+          <text x="324" y="126" font-size="9" fill="#0a1628" font-weight="900" text-anchor="middle" font-family="DM Sans,sans-serif">7</text>
+        </g>
+
+        <!-- London — ⑧ -->
+        <g class="city-dot" data-id="london" style="cursor:pointer" filter="url(#sg)">
+          <circle cx="292" cy="138" r="13" fill="rgba(20,40,160,0.2)"/>
+          <circle cx="292" cy="138" r="9" fill="#0f2870" stroke="white" stroke-width="1.8"/>
+          <circle cx="292" cy="138" r="7" fill="none" stroke="rgba(80,120,255,0.45)" stroke-width="1">
+            <animate attributeName="r" values="9;18;9" dur="3.3s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.6;0;0.6" dur="3.3s" repeatCount="indefinite"/>
+          </circle>
+          <text x="278" y="126" font-size="12" fill="white" font-weight="700" font-family="DM Sans,sans-serif">London</text>
+          <rect x="282" y="129" width="20" height="13" rx="6" fill="#c9a84c"/>
+          <text x="292" y="139" font-size="9" fill="#0a1628" font-weight="900" text-anchor="middle" font-family="DM Sans,sans-serif">8</text>
+        </g>
+
+        <!-- Country labels (visible at all zoom levels, subtle) -->
+        <g font-family="DM Sans,sans-serif" font-weight="600" fill="rgba(255,255,255,0.38)" font-size="9.5" letter-spacing="1.5">
+          <text x="316" y="174" text-anchor="middle">FRANCE</text>
+          <text x="288" y="148" text-anchor="middle">UK</text>
+          <text x="330" y="140" text-anchor="middle">NL</text>
+          <text x="368" y="150" text-anchor="middle">GERMANY</text>
+          <text x="350" y="188" text-anchor="middle">SWITZ.</text>
+          <text x="396" y="186" text-anchor="middle">AUSTRIA</text>
+        </g>
+
+        <!-- Watermark -->
+        <text x="8" y="18" font-size="9" fill="rgba(255,255,255,0.2)" font-family="DM Sans,sans-serif" letter-spacing="2">EUROPE TRIP 2026 · MILLER · JACOB · SHANKAR · JOSE-TOMY</text>
+      </svg>
+
+      <!-- Tooltip -->
+      <div id="cityTooltip" style="position:absolute;display:none;background:rgba(6,14,28,0.96);border:1px solid var(--gold);color:white;font-family:'DM Sans',sans-serif;font-size:12px;padding:10px 14px;border-radius:12px;pointer-events:none;max-width:210px;z-index:10;box-shadow:0 6px 24px rgba(0,0,0,0.6);"></div>
+
+      <!-- Zoom buttons -->
+      <div style="position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:5px;z-index:5;">
+        <button onclick="zoomBtn(1.35)" style="width:34px;height:34px;border-radius:8px;border:none;background:rgba(8,18,36,0.88);color:var(--gold);font-size:20px;font-weight:700;cursor:pointer;line-height:1;backdrop-filter:blur(4px);">+</button>
+        <button onclick="zoomBtn(0.74)" style="width:34px;height:34px;border-radius:8px;border:none;background:rgba(8,18,36,0.88);color:var(--gold);font-size:20px;font-weight:700;cursor:pointer;line-height:1;backdrop-filter:blur(4px);">−</button>
+        <button onclick="resetView()" style="width:34px;height:34px;border-radius:8px;border:none;background:rgba(8,18,36,0.88);color:rgba(255,255,255,0.55);font-size:13px;cursor:pointer;backdrop-filter:blur(4px);">⌂</button>
+      </div>
+      <!-- Hint -->
+      <div id="mapHint" style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.55);color:rgba(255,255,255,0.8);font-size:10px;padding:5px 12px;border-radius:20px;pointer-events:none;white-space:nowrap;">Pinch / scroll to zoom · drag to pan · tap cities</div>
+    </div>
+
+    <!-- Legend -->
+    <div style="display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 4px;">
+      <div style="display:flex;align-items:center;gap:5px;font-size:10px;color:rgba(255,255,255,0.75);"><div style="width:22px;height:2px;border-top:2px dashed #c9a84c;"></div>✈️ Flight</div>
+      <div style="display:flex;align-items:center;gap:5px;font-size:10px;color:rgba(255,255,255,0.75);"><div style="width:22px;height:2.5px;background:#f0d080;border-radius:2px;"></div>🚂 Eurail</div>
+      <div style="display:flex;align-items:center;gap:4px;font-size:10px;color:rgba(255,255,255,0.75);"><div style="width:10px;height:10px;border-radius:2px;background:#1e4aa0;border:1px solid #7799ff;"></div>🇫🇷</div>
+      <div style="display:flex;align-items:center;gap:4px;font-size:10px;color:rgba(255,255,255,0.75);"><div style="width:10px;height:10px;border-radius:2px;background:#7a0808;border:1px solid #ff4444;"></div>🇨🇭</div>
+      <div style="display:flex;align-items:center;gap:4px;font-size:10px;color:rgba(255,255,255,0.75);"><div style="width:10px;height:10px;border-radius:2px;background:#720808;border:1px solid #ff4455;"></div>🇦🇹</div>
+      <div style="display:flex;align-items:center;gap:4px;font-size:10px;color:rgba(255,255,255,0.75);"><div style="width:10px;height:10px;border-radius:2px;background:#1a0e0e;border:1px solid #cc1111;"></div>🇩🇪</div>
+      <div style="display:flex;align-items:center;gap:4px;font-size:10px;color:rgba(255,255,255,0.75);"><div style="width:10px;height:10px;border-radius:2px;background:#7a0a16;border:1px solid #ff3344;"></div>🇳🇱</div>
+      <div style="display:flex;align-items:center;gap:4px;font-size:10px;color:rgba(255,255,255,0.75);"><div style="width:10px;height:10px;border-radius:2px;background:#0f2870;border:1px solid #6688ff;"></div>🇬🇧</div>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    const svg=document.getElementById('mapSVG');
+    const outer=document.getElementById('mapOuter');
+    const tt=document.getElementById('cityTooltip');
+    const hint=document.getElementById('mapHint');
+    // ViewBox base
+    const BW=900,BH=600;
+    let vx=-30,vy=10,vw=920,vh=580; // current viewBox
+    let drag=false,lx=0,ly=0,pd0=null,pmx=0,pmy=0,pvx=0,pvy=0,pvw=0,pvh=0;
+    let raf=null;
+
+    function setVB(){svg.setAttribute('viewBox',`${vx} ${vy} ${vw} ${vh}`);}
+
+    function clamp(){
+      vw=Math.max(120,Math.min(1600,vw));
+      vh=Math.max(75, Math.min(1000,vh));
+      vx=Math.max(-150,Math.min(BW-vw*0.2,vx));
+      vy=Math.max(-80, Math.min(BH-vh*0.2,vy));
+    }
+
+    function animTo(tvx,tvy,tvw,tvh,dur){
+      const sx=vx,sy=vy,sw=vw,sh=vh,t0=performance.now();
+      if(raf)cancelAnimationFrame(raf);
+      function step(now){
+        const t=Math.min(1,(now-t0)/dur);
+        const e=t<0.5?2*t*t:-1+(4-2*t)*t;
+        vx=sx+(tvx-sx)*e; vy=sy+(tvy-sy)*e;
+        vw=sw+(tvw-sw)*e; vh=sh+(tvh-sh)*e;
+        clamp(); setVB();
+        if(t<1)raf=requestAnimationFrame(step);
+      }
+      raf=requestAnimationFrame(step);
+    }
+
+    const VIEWS={
+      world:  {vx:-30, vy:10,  vw:920, vh:580},
+      europe: {vx:230, vy:88,  vw:280, vh:176},
+    };
+    let curV='world';
+
+    window.setView=function(v){
+      curV=v; const p=VIEWS[v]; animTo(p.vx,p.vy,p.vw,p.vh,680);
+      ['World','Europe'].forEach(n=>{
+        const b=document.getElementById('btn'+n);
+        const active=(n.toLowerCase()===v);
+        b.style.background=active?'var(--gold)':'rgba(255,255,255,0.12)';
+        b.style.color=active?'var(--navy)':'rgba(255,255,255,0.6)';
+      });
+    };
+
+    window.zoomBtn=function(f){
+      const cx=vx+vw/2, cy=vy+vh/2;
+      vw/=f; vh/=f; vx=cx-vw/2; vy=cy-vh/2; clamp(); setVB();
+    };
+    window.resetView=function(){setView(curV);};
+
+    // ── City tooltips ──
+    const INFO={
+      sydney:     {label:'Sydney 🏠🇦🇺',       note:'Home base\nDepart 25 Jun · Return 17 Jul'},
+      kl:         {label:'Kuala Lumpur 🇲🇾',    note:'Transit hub · 25 Jun & 16 Jul\nMalaysia Airlines stopover'},
+      paris:      {label:'① Paris 🇫🇷',          note:'26–28 Jun · 3 nights\nBatobus · Versailles · Moulin Rouge'},
+      interlaken: {label:'② Interlaken 🇨🇭',    note:'28–30 Jun · 2 nights\nLake Brienz · Lauterbrunnen'},
+      zurich:     {label:'③ Zurich 🇨🇭',         note:'30 Jun–2 Jul · 2 nights\nGrindelwald Day Trip · Old Town'},
+      salzburg:   {label:'④ Salzburg 🇦🇹',       note:'2–4 Jul · 2 nights\nMozart Concert · Sound of Music'},
+      vienna:     {label:'⑤ Vienna 🇦🇹',         note:'4–6 Jul · 2 nights\nBratislava Day Trip · City Tour'},
+      munich:     {label:'⑥ Munich 🇩🇪',         note:'6–9 Jul · 3 nights\nDachau · Beer Garden · Night Train'},
+      amsterdam:  {label:'⑦ Amsterdam 🇳🇱',     note:'10–11 Jul · 1 night\nZaanse Schans · Jordaan · Canals'},
+      london:     {label:'⑧ London 🇬🇧',         note:'11–15 Jul · 4 nights\nWestminster · Harry Potter · Thames'},
+    };
+
+    function showTT(id,clientX,clientY){
+      const info=INFO[id]; if(!info)return;
+      tt.innerHTML=`<div style="font-weight:700;font-size:13px;margin-bottom:4px;color:var(--gold);">${info.label}</div><div style="font-size:11px;color:rgba(255,255,255,0.8);line-height:1.6;white-space:pre-line;">${info.note}</div>`;
+      tt.style.display='block';
+      const r=outer.getBoundingClientRect();
+      let left=clientX-r.left+14, top=clientY-r.top-70;
+      if(left+215>r.width) left=clientX-r.left-224;
+      if(top<4) top=clientY-r.top+18;
+      tt.style.left=left+'px'; tt.style.top=top+'px';
+    }
+    function hideTT(){tt.style.display='none';}
+
+    document.querySelectorAll('.city-dot').forEach(el=>{
+      const id=el.dataset.id;
+      el.addEventListener('click',e=>{e.stopPropagation();showTT(id,e.clientX,e.clientY);});
+      el.addEventListener('touchend',e=>{e.stopPropagation();const t=e.changedTouches[0];showTT(id,t.clientX,t.clientY);});
+    });
+    svg.addEventListener('click',hideTT);
+
+    // ── Drag pan ──
+    function rectOf(){return svg.getBoundingClientRect();}
+    function svgDelta(dClientX,dClientY){
+      const r=rectOf();
+      return{dx:dClientX/r.width*vw, dy:dClientY/r.height*vh};
+    }
+
+    svg.addEventListener('mousedown',e=>{
+      if(e.target.closest('.city-dot'))return;
+      drag=true;lx=e.clientX;ly=e.clientY;svg.style.cursor='grabbing';hint.style.display='none';
+    });
+    window.addEventListener('mousemove',e=>{
+      if(!drag)return;
+      const d=svgDelta(e.clientX-lx,e.clientY-ly);
+      vx-=d.dx;vy-=d.dy;lx=e.clientX;ly=e.clientY;clamp();setVB();
+    });
+    window.addEventListener('mouseup',()=>{drag=false;svg.style.cursor='grab';});
+
+    svg.addEventListener('wheel',e=>{
+      e.preventDefault();hint.style.display='none';
+      const r=rectOf();
+      const fx=(e.clientX-r.left)/r.width, fy=(e.clientY-r.top)/r.height;
+      const pivX=vx+fx*vw, pivY=vy+fy*vh;
+      const f=e.deltaY<0?0.85:1.18;
+      vw*=f;vh*=f;vx=pivX-fx*vw;vy=pivY-fy*vh;clamp();setVB();
+    },{passive:false});
+
+    // ── Touch ──
+    svg.addEventListener('touchstart',e=>{
+      hint.style.display='none';
+      if(e.touches.length===1&&!e.target.closest('.city-dot')){
+        drag=true;lx=e.touches[0].clientX;ly=e.touches[0].clientY;
+        pd0=null;
+      }else if(e.touches.length===2){
+        drag=false;
+        const t0=e.touches[0],t1=e.touches[1];
+        pd0=Math.hypot(t1.clientX-t0.clientX,t1.clientY-t0.clientY);
+        pmx=(t0.clientX+t1.clientX)/2;pmy=(t0.clientY+t1.clientY)/2;
+        pvx=vx;pvy=vy;pvw=vw;pvh=vh;
+      }
+      e.preventDefault();
+    },{passive:false});
+
+    svg.addEventListener('touchmove',e=>{
+      e.preventDefault();
+      if(e.touches.length===2&&pd0!==null){
+        const t0=e.touches[0],t1=e.touches[1];
+        const nd=Math.hypot(t1.clientX-t0.clientX,t1.clientY-t0.clientY);
+        const f=pd0/nd; // scale factor >1 = zoom in
+        const r=rectOf();
+        const fx=(pmx-r.left)/r.width, fy=(pmy-r.top)/r.height;
+        const pivX=pvx+fx*pvw, pivY=pvy+fy*pvh;
+        vw=pvw*f;vh=pvh*f;vx=pivX-fx*vw;vy=pivY-fy*vh;clamp();setVB();
+      }else if(e.touches.length===1&&drag){
+        const d=svgDelta(e.touches[0].clientX-lx,e.touches[0].clientY-ly);
+        vx-=d.dx;vy-=d.dy;lx=e.touches[0].clientX;ly=e.touches[0].clientY;clamp();setVB();
+      }
+    },{passive:false});
+
+    svg.addEventListener('touchend',e=>{
+      if(e.touches.length<2)pd0=null;
+      if(e.touches.length===0)drag=false;
+    });
+
+    // Double-tap reset
+    let lastTap=0;
+    svg.addEventListener('touchend',e=>{
+      const now=Date.now();
+      if(now-lastTap<280&&!e.target.closest('.city-dot'))resetView();
+      lastTap=now;
+    });
+
+    setVB();
+    setTimeout(()=>{hint.style.display='none';},4500);
+  })();
+  </script>
+  <div class="route-map-section">
+    <div class="section-sub">23 Days · 6 Countries · 8 Cities</div>
+    <div class="section-title" style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;margin-bottom:12px;">Your Route</div>
+    <div class="route-visual">
+      <div class="route-stop">
+        <div class="stop-dot transit">✈️</div>
+        <div class="stop-info">
+          <div class="stop-city">Sydney → KL → Paris</div>
+          <div class="stop-dates">25–26 Jun · Transit</div>
+          <div class="stop-notes">MH122 + MH20 · Arrive Paris 6:40am</div>
+        </div>
+      </div>
+      <div class="route-stop">
+        <div class="stop-dot">🇫🇷</div>
+        <div class="stop-info">
+          <div class="stop-city">Paris, France</div>
+          <div class="stop-dates">26–28 Jun · 3 nights</div>
+          <div class="stop-notes">Notre Dame · Eiffel Tower · Versailles · Moulin Rouge · Louvre</div>
+        </div>
+      </div>
+      <div class="route-stop">
+        <div class="stop-dot">🇨🇭</div>
+        <div class="stop-info">
+          <div class="stop-city">Interlaken, Switzerland</div>
+          <div class="stop-dates">28–30 Jun · 2 nights</div>
+          <div class="stop-notes">Lauterbrunnen · Grindelwald · Lake Brienz</div>
+        </div>
+      </div>
+      <div class="route-stop">
+        <div class="stop-dot">🇨🇭</div>
+        <div class="stop-info">
+          <div class="stop-city">Zurich, Switzerland</div>
+          <div class="stop-dates">30 Jun–2 Jul · 2 nights</div>
+          <div class="stop-notes">Grindelwald Day Trip · City Sightseeing</div>
+        </div>
+      </div>
+      <div class="route-stop">
+        <div class="stop-dot">🇦🇹</div>
+        <div class="stop-info">
+          <div class="stop-city">Salzburg, Austria</div>
+          <div class="stop-dates">2–4 Jul · 2 nights</div>
+          <div class="stop-notes">Mozart Concert · Sound of Music Tour · Hohensalzburg Fortress</div>
+        </div>
+      </div>
+      <div class="route-stop">
+        <div class="stop-dot">🇦🇹</div>
+        <div class="stop-info">
+          <div class="stop-city">Vienna, Austria</div>
+          <div class="stop-dates">4–6 Jul · 2 nights</div>
+          <div class="stop-notes">Vienna Guided Tour · Bratislava Day Trip</div>
+        </div>
+      </div>
+      <div class="route-stop">
+        <div class="stop-dot">🇩🇪</div>
+        <div class="stop-info">
+          <div class="stop-city">Munich, Germany</div>
+          <div class="stop-dates">6–9 Jul · 3 nights</div>
+          <div class="stop-notes">Dachau Memorial · Beer Garden · Autobahn · Night Train</div>
+        </div>
+      </div>
+      <div class="route-stop">
+        <div class="stop-dot">🇳🇱</div>
+        <div class="stop-info">
+          <div class="stop-city">Amsterdam, Netherlands</div>
+          <div class="stop-dates">9–11 Jul · 2 nights</div>
+          <div class="stop-notes">Windmill Tour · Jordaan Shopping · Canal Cruise</div>
+        </div>
+      </div>
+      <div class="route-stop">
+        <div class="stop-dot">🇬🇧</div>
+        <div class="stop-info">
+          <div class="stop-city">London, UK</div>
+          <div class="stop-dates">11–15 Jul · 4 nights</div>
+          <div class="stop-notes">Westminster · Harry Potter Studios · Thames Walk</div>
+        </div>
+      </div>
+      <div class="route-stop">
+        <div class="stop-dot transit">✈️</div>
+        <div class="stop-info">
+          <div class="stop-city">London → KL → Sydney</div>
+          <div class="stop-dates">15–17 Jul · Return</div>
+          <div class="stop-notes">MH1 + MH251 · Arrive Sydney 6:25am 17 Jul</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">🌍</div>
+      <div class="stat-val">6</div>
+      <div class="stat-label">Countries</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🏙️</div>
+      <div class="stat-val">8</div>
+      <div class="stat-label">Cities</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📅</div>
+      <div class="stat-val">23</div>
+      <div class="stat-label">Days Away</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">👨‍👩‍👧‍👦</div>
+      <div class="stat-val">13</div>
+      <div class="stat-label">Travellers</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🚂</div>
+      <div class="stat-val">7</div>
+      <div class="stat-label">Train Legs</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🎭</div>
+      <div class="stat-val">10+</div>
+      <div class="stat-label">Booked Tours</div>
+    </div>
+  </div>
+
+  <!-- Countries -->
+  <div class="over-section-hdr">Countries at a Glance</div>
+  <div class="country-cards">
+
+    <div class="country-card">
+      <div class="country-header">
+        <div class="country-flag">🇫🇷</div>
+        <div>
+          <div class="country-name">France — Paris</div>
+          <div class="country-dates">26 Jun – 28 Jun · 3 nights</div>
+        </div>
+      </div>
+      <div class="country-highlights">
+        <span class="highlight-tag">Notre Dame</span>
+        <span class="highlight-tag">Eiffel Tower</span>
+        <span class="highlight-tag">River Cruise 8pm</span>
+        <span class="highlight-tag">Versailles</span>
+        <span class="highlight-tag">Moulin Rouge</span>
+        <span class="highlight-tag">Louvre</span>
+        <span class="highlight-tag">Sacré-Cœur</span>
+      </div>
+      <a class="country-map-link" href="https://maps.google.com/?q=Paris,France" target="_blank">🗺 View on Google Maps</a>
+    </div>
+
+    <div class="country-card">
+      <div class="country-header">
+        <div class="country-flag">🇨🇭</div>
+        <div>
+          <div class="country-name">Switzerland</div>
+          <div class="country-dates">28 Jun – 2 Jul · 4 nights</div>
+        </div>
+      </div>
+      <div class="country-highlights">
+        <span class="highlight-tag">Lake Brienz</span>
+        <span class="highlight-tag">Lauterbrunnen</span>
+        <span class="highlight-tag">Grindelwald Tour</span>
+        <span class="highlight-tag">Zurich City</span>
+        <span class="highlight-tag">Interlaken</span>
+      </div>
+      <a class="country-map-link" href="https://maps.google.com/?q=Interlaken,Switzerland" target="_blank">🗺 View on Google Maps</a>
+    </div>
+
+    <div class="country-card">
+      <div class="country-header">
+        <div class="country-flag">🇦🇹</div>
+        <div>
+          <div class="country-name">Austria</div>
+          <div class="country-dates">2 Jul – 6 Jul · 4 nights</div>
+        </div>
+      </div>
+      <div class="country-highlights">
+        <span class="highlight-tag">Mozart Concert</span>
+        <span class="highlight-tag">Hohensalzburg</span>
+        <span class="highlight-tag">Sound of Music Tour</span>
+        <span class="highlight-tag">Bratislava Day Trip</span>
+        <span class="highlight-tag">Vienna</span>
+      </div>
+      <a class="country-map-link" href="https://maps.google.com/?q=Salzburg,Austria" target="_blank">🗺 View on Google Maps</a>
+    </div>
+
+    <div class="country-card">
+      <div class="country-header">
+        <div class="country-flag">🇩🇪</div>
+        <div>
+          <div class="country-name">Germany — Munich</div>
+          <div class="country-dates">6 Jul – 9 Jul · 3 nights</div>
+        </div>
+      </div>
+      <div class="country-highlights">
+        <span class="highlight-tag">Dachau Memorial</span>
+        <span class="highlight-tag">Beer Garden</span>
+        <span class="highlight-tag">Autobahn</span>
+        <span class="highlight-tag">Night Train to AMS</span>
+      </div>
+      <a class="country-map-link" href="https://maps.google.com/?q=Munich,Germany" target="_blank">🗺 View on Google Maps</a>
+    </div>
+
+    <div class="country-card">
+      <div class="country-header">
+        <div class="country-flag">🇳🇱</div>
+        <div>
+          <div class="country-name">Netherlands — Amsterdam</div>
+          <div class="country-dates">9 Jul – 11 Jul · 2 nights</div>
+        </div>
+      </div>
+      <div class="country-highlights">
+        <span class="highlight-tag">Zaanse Schans</span>
+        <span class="highlight-tag">Volendam & Marken</span>
+        <span class="highlight-tag">Jordaan Shopping</span>
+        <span class="highlight-tag">Canal Cruise</span>
+      </div>
+      <a class="country-map-link" href="https://maps.google.com/?q=Amsterdam,Netherlands" target="_blank">🗺 View on Google Maps</a>
+    </div>
+
+    <div class="country-card">
+      <div class="country-header">
+        <div class="country-flag">🇬🇧</div>
+        <div>
+          <div class="country-name">United Kingdom — London</div>
+          <div class="country-dates">11 Jul – 15 Jul · 4 nights</div>
+        </div>
+      </div>
+      <div class="country-highlights">
+        <span class="highlight-tag">Westminster Abbey</span>
+        <span class="highlight-tag">London Bridge</span>
+        <span class="highlight-tag">Harry Potter Studios</span>
+        <span class="highlight-tag">Thames Walk</span>
+        <span class="highlight-tag">Trafalgar Sq</span>
+      </div>
+      <a class="country-map-link" href="https://maps.google.com/?q=London,UK" target="_blank">🗺 View on Google Maps</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════ -->
+<!--  SCREEN: ITINERARY                -->
+<!-- ══════════════════════════════════ -->
+<section id="screen-itinerary" class="screen">
+  <button class="today-btn" onclick="scrollToDay()">📍 Jump to Today's Day</button>
+  <div class="day-list" id="dayList"></div>
+</section>
+
+
+<!-- ══════════════════════════════════ -->
+<!--  SCREEN: TRAINS                   -->
+<!-- ══════════════════════════════════ -->
+<section id="screen-trains" class="screen">
+  <div style="padding:16px 16px 0;font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--navy);">Eurail Journeys 🚂</div>
+  <div style="padding:4px 16px 16px;font-size:12px;color:var(--muted);">All trains covered by Eurail pass</div>
+  <div id="trainList"></div>
+</section>
+
+
+<!-- ══════════════════════════════════ -->
+<!--  SCREEN: FLIGHTS                  -->
+<!-- ══════════════════════════════════ -->
+<section id="screen-flights" class="screen">
+  <div style="padding:16px 16px 0;font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--navy);">Flight Details ✈️</div>
+  <div style="padding:4px 16px 16px;font-size:12px;color:var(--muted);">Malaysia Airlines — All Flights</div>
+
+  <!-- Outbound -->
+  <div class="flight-card">
+    <div class="flight-header">
+      <span>✈️</span>
+      <div>
+        <div class="fn">MH 122</div>
+        <div class="fr">Sydney → Kuala Lumpur</div>
+      </div>
+    </div>
+    <div class="flight-row">
+      <div class="fl-point"><div class="fl-time">13:05</div><div class="fl-city">SYD · Thu 25 Jun</div></div>
+      <div class="fl-mid">
+        <div class="fl-dur">8h 55m</div>
+        <div class="fl-line"><div class="fl-line-dot"></div><div class="fl-line-bar"></div><div class="fl-line-dot"></div></div>
+        <div class="fl-dur">Direct</div>
+      </div>
+      <div class="fl-point"><div class="fl-time">20:00</div><div class="fl-city">KUL · Thu 25 Jun</div></div>
+    </div>
+    <div style="padding:8px 16px;font-size:11px;color:var(--muted);">Transit in KL: 3h 40m</div>
+    <div style="overflow-x:auto;">
+    <table class="seat-table">
+      <tr><th>Name</th><th>Seat</th><th>Family</th></tr>
+      <tr><td class="name">Miller</td><td>37C</td><td>Miller</td></tr>
+      <tr><td class="name">Mary</td><td>36A</td><td>Miller</td></tr>
+      <tr><td class="name">Vivian</td><td>36C</td><td>Miller</td></tr>
+      <tr><td class="name">Anna</td><td>32A</td><td>JR</td></tr>
+      <tr><td class="name">Leia</td><td>32C</td><td>JR</td></tr>
+      <tr><td class="name">Jacob</td><td>33A</td><td>JR</td></tr>
+      <tr><td class="name">Anju</td><td>33C</td><td>JR</td></tr>
+      <tr><td class="name">Shankar</td><td>34A</td><td>Shank</td></tr>
+      <tr><td class="name">Bhadra</td><td>34C</td><td>Shank</td></tr>
+      <tr><td class="name">Vani</td><td>35C</td><td>Shank</td></tr>
+      <tr><td class="name">Shiv</td><td>35A</td><td>Shank</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="flight-card">
+    <div class="flight-header">
+      <span>✈️</span>
+      <div>
+        <div class="fn">MH 20</div>
+        <div class="fr">Kuala Lumpur → Paris</div>
+      </div>
+    </div>
+    <div class="flight-row">
+      <div class="fl-point"><div class="fl-time">23:40</div><div class="fl-city">KUL · Thu 25 Jun</div></div>
+      <div class="fl-mid">
+        <div class="fl-dur">13h non-stop</div>
+        <div class="fl-line"><div class="fl-line-dot"></div><div class="fl-line-bar"></div><div class="fl-line-dot"></div></div>
+        <div class="fl-dur">Direct</div>
+      </div>
+      <div class="fl-point"><div class="fl-time">06:40</div><div class="fl-city">CDG · Fri 26 Jun</div></div>
+    </div>
+    <div style="overflow-x:auto;">
+    <table class="seat-table">
+      <tr><th>Name</th><th>Seat</th><th>Family</th></tr>
+      <tr><td class="name">Miller</td><td>20F</td><td>Miller</td></tr>
+      <tr><td class="name">Mary</td><td>20H</td><td>Miller</td></tr>
+      <tr><td class="name">Vivian</td><td>20G</td><td>Miller</td></tr>
+      <tr><td class="name">Anna</td><td>18K</td><td>JR</td></tr>
+      <tr><td class="name">Leia</td><td>18J</td><td>JR</td></tr>
+      <tr><td class="name">Jacob</td><td>18H</td><td>JR</td></tr>
+      <tr><td class="name">Anju</td><td>19K</td><td>JR</td></tr>
+      <tr><td class="name">Shankar</td><td>19J</td><td>Shank</td></tr>
+      <tr><td class="name">Bhadra</td><td>19H</td><td>Shank</td></tr>
+      <tr><td class="name">Vani</td><td>20J</td><td>Shank</td></tr>
+      <tr><td class="name">Shiv</td><td>20K</td><td>Shank</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <!-- Return -->
+  <div class="flight-card">
+    <div class="flight-header" style="background:linear-gradient(135deg,#1a3a5c,#c9a84c);">
+      <span>✈️</span>
+      <div>
+        <div class="fn">MH 1</div>
+        <div class="fr">London → Kuala Lumpur (Return)</div>
+      </div>
+    </div>
+    <div class="flight-row">
+      <div class="fl-point"><div class="fl-time">21:35</div><div class="fl-city">LHR · Wed 15 Jul</div></div>
+      <div class="fl-mid">
+        <div class="fl-dur">13h 15m</div>
+        <div class="fl-line"><div class="fl-line-dot"></div><div class="fl-line-bar"></div><div class="fl-line-dot"></div></div>
+        <div class="fl-dur">Direct</div>
+      </div>
+      <div class="fl-point"><div class="fl-time">17:50</div><div class="fl-city">KUL · Thu 16 Jul</div></div>
+    </div>
+    <div style="padding:8px 16px;font-size:11px;color:var(--muted);">Transit in KL: 2h 10m</div>
+    <div style="overflow-x:auto;">
+    <table class="seat-table">
+      <tr><th>Name</th><th>Seat</th><th>Family</th></tr>
+      <tr><td class="name">Miller</td><td>31F</td><td>Miller</td></tr>
+      <tr><td class="name">Mary</td><td>31C</td><td>Miller</td></tr>
+      <tr><td class="name">Vivian</td><td>31D</td><td>Miller</td></tr>
+      <tr><td class="name">Anna</td><td>29A</td><td>JR</td></tr>
+      <tr><td class="name">Leia</td><td>29B</td><td>JR</td></tr>
+      <tr><td class="name">Jacob</td><td>29C</td><td>JR</td></tr>
+      <tr><td class="name">Anju</td><td>30A</td><td>JR</td></tr>
+      <tr><td class="name">Shankar</td><td>30B</td><td>Shank</td></tr>
+      <tr><td class="name">Bhadra</td><td>30C</td><td>Shank</td></tr>
+      <tr><td class="name">Vani</td><td>31B</td><td>Shank</td></tr>
+      <tr><td class="name">Shiv</td><td>31A</td><td>Shank</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="flight-card">
+    <div class="flight-header" style="background:linear-gradient(135deg,#1a3a5c,#c9a84c);">
+      <span>✈️</span>
+      <div>
+        <div class="fn">MH 251</div>
+        <div class="fr">Kuala Lumpur → Sydney (Return)</div>
+      </div>
+    </div>
+    <div class="flight-row">
+      <div class="fl-point"><div class="fl-time">20:00</div><div class="fl-city">KUL · Thu 16 Jul</div></div>
+      <div class="fl-mid">
+        <div class="fl-dur">8h 25m</div>
+        <div class="fl-line"><div class="fl-line-dot"></div><div class="fl-line-bar"></div><div class="fl-line-dot"></div></div>
+        <div class="fl-dur">Direct</div>
+      </div>
+      <div class="fl-point"><div class="fl-time">06:25</div><div class="fl-city">SYD · Fri 17 Jul</div></div>
+    </div>
+    <div style="overflow-x:auto;">
+    <table class="seat-table">
+      <tr><th>Name</th><th>Seat</th><th>Family</th></tr>
+      <tr><td class="name">Miller</td><td>38C</td><td>Miller</td></tr>
+      <tr><td class="name">Mary</td><td>37A</td><td>Miller</td></tr>
+      <tr><td class="name">Vivian</td><td>37C</td><td>Miller</td></tr>
+      <tr><td class="name">Anna</td><td>33A</td><td>JR</td></tr>
+      <tr><td class="name">Leia</td><td>33C</td><td>JR</td></tr>
+      <tr><td class="name">Jacob</td><td>34A</td><td>JR</td></tr>
+      <tr><td class="name">Anju</td><td>34C</td><td>JR</td></tr>
+      <tr><td class="name">Shankar</td><td>35A</td><td>Shank</td></tr>
+      <tr><td class="name">Bhadra</td><td>35C</td><td>Shank</td></tr>
+      <tr><td class="name">Vani</td><td>36C</td><td>Shank</td></tr>
+      <tr><td class="name">Shiv</td><td>36A</td><td>Shank</td></tr>
+    </table>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ══════════════════════════════════ -->
+<!--  SCREEN: HOTELS                   -->
+<!-- ══════════════════════════════════ -->
+<section id="screen-hotels" class="screen">
+  <div style="padding:16px 16px 0;font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--navy);">Accommodation 🏨</div>
+  <div style="padding:4px 16px 16px;font-size:12px;color:var(--muted);">6 hotels · 19 nights total</div>
+  <div class="hotel-list" id="hotelList"></div>
+</section>
+
+
+<!-- ══════════════════════════════════ -->
+<!--  SCREEN: INFO                     -->
+<!-- ══════════════════════════════════ -->
+<section id="screen-info" class="screen">
+  <div style="padding:16px 16px 0;font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--navy);">Trip Info ℹ️</div>
+  <div class="info-section" style="padding-top:12px;">
+
+    <div class="info-card">
+      <h3>👨‍👩‍👧‍👦 Our Group (13 People)</h3>
+      <div class="info-row"><span class="label">Miller Family</span><span class="value">Miller, Mary, Vivian</span></div>
+      <div class="info-row"><span class="label">Jacob Family</span><span class="value">Jacob, Anju, Anna, Leia</span></div>
+      <div class="info-row"><span class="label">Shankar Family</span><span class="value">Shankar, Bhadra (Kathu), Vani, Shiv</span></div>
+      <div class="info-row"><span class="label">Jose-Tomy Family</span><span class="value">Rosie, Elisha</span></div>
+    </div>
+
+    <div class="info-card">
+      <h3>💰 Key Costs (Per Person)</h3>
+      <div class="info-row"><span class="label">Versailles Palace</span><span class="value">~$148 adult / $44 youth</span></div>
+      <div class="info-row"><span class="label">Moulin Rouge</span><span class="value">~$296 p/p</span></div>
+      <div class="info-row"><span class="label">Grindelwald Day Trip</span><span class="value">~$216 p/p</span></div>
+      <div class="info-row"><span class="label">Mozart Concert</span><span class="value">~$80 p/p</span></div>
+      <div class="info-row"><span class="label">Sound of Music Tour</span><span class="value">~$130 p/p</span></div>
+      <div class="info-row"><span class="label">Hohensalzburg Fortress</span><span class="value">~$35 p/p</span></div>
+      <div class="info-row"><span class="label">Bratislava Day Trip</span><span class="value">~$301 p/p</span></div>
+      <div class="info-row"><span class="label">Dachau Memorial Tour</span><span class="value">~$89 p/p</span></div>
+      <div class="info-row"><span class="label">Amsterdam Windmill Tour</span><span class="value">~$50–$85 p/p</span></div>
+      <div class="info-row"><span class="label">Harry Potter Studios</span><span class="value">~$115 p/p</span></div>
+      <div class="info-row"><span class="label">Eurail Passes</span><span class="value">~$3,662 total</span></div>
+    </div>
+
+    <div class="info-card">
+      <h3>🌡️ Weather & Packing Guide</h3>
+      <div class="info-row"><span class="label">Paris (late Jun)</span><span class="value">☀️ 20–25°C · Light layers</span></div>
+      <div class="info-row"><span class="label">Interlaken/Zurich</span><span class="value">⛅ 15–22°C · Jacket + layers</span></div>
+      <div class="info-row"><span class="label">Salzburg/Vienna</span><span class="value">☀️ 22–28°C · Light clothes</span></div>
+      <div class="info-row"><span class="label">Munich (July)</span><span class="value">☀️ 20–26°C · Casual summer</span></div>
+      <div class="info-row"><span class="label">Amsterdam</span><span class="value">🌤️ 18–22°C · Light jacket</span></div>
+      <div class="info-row"><span class="label">London (mid-Jul)</span><span class="value">⛅ 18–24°C · Layers + rain jacket</span></div>
+      <div class="info-row"><span class="label">Mountains (Swiss)</span><span class="value">🏔️ Can be 10°C+ cooler — warm layer!</span></div>
+    </div>
+
+    <div class="info-card">
+      <h3>👗 What to Wear Guide</h3>
+      <div class="info-row"><span class="label">Moulin Rouge</span><span class="value">👔 Smart/formal — dress up!</span></div>
+      <div class="info-row"><span class="label">Mozart Concert</span><span class="value">👗 Smart casual</span></div>
+      <div class="info-row"><span class="label">Hiking / Mountains</span><span class="value">🥾 Sturdy shoes, warm layer, waterproof</span></div>
+      <div class="info-row"><span class="label">City Sightseeing</span><span class="value">👟 Comfortable shoes essential!</span></div>
+      <div class="info-row"><span class="label">Beach/Canal Days</span><span class="value">🌞 Summer casual, sunscreen</span></div>
+      <div class="info-row"><span class="label">Harry Potter Studios</span><span class="value">🧙 Casual / theme wear — go wild!</span></div>
+    </div>
+
+    <div class="info-card">
+      <h3>📋 Important Reminders</h3>
+      <div class="info-row"><span class="label">Passport Control</span><span class="value">⚠️ Arrive 1hr early for Eurostar (border checks)</span></div>
+      <div class="info-row"><span class="label">Paris Luggage Storage</span><span class="value">€5.25 per suitcase at Gare de Lyon</span></div>
+      <div class="info-row"><span class="label">Salzburg Card Option</span><span class="value">$85 / 72hrs — covers all attractions + transport</span></div>
+      <div class="info-row"><span class="label">Harry Potter</span><span class="value">1.5h each way from central London</span></div>
+      <div class="info-row"><span class="label">Hotel cancellation</span><span class="value">1 month notice / $225 per room fee</span></div>
+      <div class="info-row"><span class="label">Currency</span><span class="value">EUR in FR/CH/AT/DE/NL · GBP in UK</span></div>
+    </div>
+
+    <div class="info-card">
+      <h3>🔗 Quick Booking Links</h3>
+      <div class="info-row"><span class="label">Harry Potter Studios</span><span class="value"><a href="https://www.wbstudiotour.co.uk/" target="_blank" style="color:var(--sky);">Book Here →</a></span></div>
+      <div class="info-row"><span class="label">Amsterdam Windmill Tour</span><span class="value"><a href="https://www.getyourguide.com/en-gb/zaanse-schans-l2255/" target="_blank" style="color:var(--sky);">GetYourGuide →</a></span></div>
+      <div class="info-row"><span class="label">Paris Airbnb</span><span class="value"><a href="https://www.airbnb.com.au/trips/v1/reservation-details/ro/RESERVATION2_CHECKIN/HMEBP8KJXB" target="_blank" style="color:var(--sky);">View Reservation →</a></span></div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════ -->
+<!--  SCREEN: BUDGET TRACKER           -->
+<!-- ══════════════════════════════════ -->
+<section id="screen-budget" class="screen">
+  <div class="budget-screen">
+    <div style="padding:16px 0 0">
+      <div class="budget-header-card" id="budgetHeaderCard">
+        <div class="budget-total-label">My Trip Spending</div>
+        <div class="budget-total-val" id="budgetTotalVal">$0</div>
+        <div class="budget-total-sub" id="budgetTotalSub">No expenses yet — start tracking below!</div>
+        <div class="budget-progress-wrap">
+          <div class="budget-progress-label">
+            <span id="budgetSpentLabel">Total: $0 AUD</span>
+            <span id="budgetBudgetLabel">0 expenses logged</span>
+          </div>
+          <div class="budget-bar-bg"><div class="budget-bar-fill" id="budgetBar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="budget-section-title">📊 Spending by Category</div>
+      <div id="categoryBreakdown"><div style="padding:12px;text-align:center;color:var(--muted);font-size:13px;background:white;border-radius:12px;">Add expenses below to see your breakdown 👇</div></div>
+
+      <div class="budget-section-title">➕ Log an Expense</div>
+      <div class="add-expense-card">
+        <h4>➕ New Expense</h4>
+        <div class="form-row">
+          <input class="form-input" id="expName" placeholder="What was it?" style="flex:2"/>
+          <select class="form-select" id="expCat">
+            <option value="food">🍽️ Food</option>
+            <option value="shopping">🛍️ Shopping</option>
+            <option value="transport">🚌 Transport</option>
+            <option value="tour">🎭 Tour/Activity</option>
+            <option value="hotel">🏨 Hotel/Accom</option>
+            <option value="flight">✈️ Flight</option>
+            <option value="other">📦 Other</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <input class="form-input" id="expAmount" type="number" placeholder="Amount (AUD $)" style="flex:1"/>
+          <input class="form-input" id="expCity" placeholder="City / Country" style="flex:1"/>
+        </div>
+        <button class="add-btn" onclick="addExpense()">+ Add Expense</button>
+      </div>
+
+      <div class="budget-section-title">📋 My Expenses</div>
+      <div id="expenseList"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════ -->
+<!--  SCREEN: PACKING LIST             -->
+<!-- ══════════════════════════════════ -->
+<section id="screen-packing" class="screen">
+  <div class="pack-screen">
+    <div style="padding:16px 0 0">
+      <!-- Summary circle -->
+      <div class="pack-summary" id="packSummary">
+        <div class="pack-circle">
+          <div class="pack-pct" id="packPct">0%</div>
+          <div class="pack-done-label">Packed</div>
+        </div>
+        <div class="pack-summary-text">
+          <h3 id="packTitle">Let's start packing!</h3>
+          <p id="packSub">Tap items to mark them packed</p>
+        </div>
+      </div>
+
+      <div id="packCategories"></div>
+
+      <button class="pack-reset-btn" onclick="resetPacking()">↩ Reset All (uncheck everything)</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════ -->
+<!--  SCREEN: CURRENCY CONVERTER       -->
+<!-- ══════════════════════════════════ -->
+<section id="screen-currency" class="screen">
+  <div style="padding:16px 16px 80px;">
+
+    <!-- Header card -->
+    <div style="background:linear-gradient(135deg,#0a1628,#1a3a5c);border-radius:16px;padding:20px;color:white;margin-bottom:14px;">
+      <div style="font-size:11px;color:var(--gold-light);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;">Live Rates · Updates on Load</div>
+      <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900;">Currency Converter 💱</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.6);margin-top:4px;">Type any local amount → see AUD instantly</div>
+      <div style="font-size:10px;color:rgba(255,255,255,0.4);margin-top:8px;" id="rateTimestamp">Fetching live rates...</div>
+    </div>
+
+    <!-- Quick converter input -->
+    <div style="background:white;border-radius:16px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px;border:1px solid var(--border);">
+      <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px;">Quick Convert → AUD</div>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">
+        <input id="convAmount" type="number" placeholder="Enter amount" class="form-input" style="flex:1;font-size:16px;" oninput="quickConvert()" value="100"/>
+        <select id="convCurrency" class="form-select" style="flex:1;" onchange="quickConvert()">
+          <option value="EUR">🇪🇺 EUR — Euro</option>
+          <option value="GBP">🇬🇧 GBP — British Pound</option>
+          <option value="CHF">🇨🇭 CHF — Swiss Franc</option>
+          <option value="MYR">🇲🇾 MYR — Malaysian Ringgit</option>
+        </select>
+      </div>
+      <div id="convResult" style="background:var(--cream);border-radius:10px;padding:14px;text-align:center;">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">= Australian Dollars</div>
+        <div id="convAUD" style="font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:var(--navy);">—</div>
+        <div id="convRate" style="font-size:11px;color:var(--muted);margin-top:4px;">Loading rates...</div>
+      </div>
+    </div>
+
+    <!-- Country rate cards -->
+    <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--navy);margin-bottom:10px;">Live Rates → AUD</div>
+    <div id="rateCards" style="display:flex;flex-direction:column;gap:10px;">
+      <div style="text-align:center;padding:20px;color:var(--muted);font-size:13px;">⏳ Loading live exchange rates...</div>
+    </div>
+
+    <div style="background:#fff8e6;border:1px solid #f0d080;border-radius:12px;padding:12px;margin-top:14px;">
+      <div style="font-size:11px;color:#92400e;line-height:1.6;">
+        <strong>💡 Travel Money Tips:</strong><br>
+        • Use a <strong>Wise</strong> or <strong>Revolut</strong> card for best rates — no fees!<br>
+        • Withdraw cash from ATMs (avoid airport exchange counters)<br>
+        • Always pay in <strong>local currency</strong>, not AUD (avoid dynamic conversion)<br>
+        • EUR works in 🇫🇷 France, 🇦🇹 Austria, 🇩🇪 Germany, 🇳🇱 Netherlands<br>
+        • CHF for 🇨🇭 Switzerland · GBP for 🇬🇧 UK only
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── BOTTOM NAV ── -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="showNav('overview',this)">
+    <span class="nav-icon">🗺</span>Overview
+  </button>
+  <button class="nav-btn" onclick="showNav('itinerary',this)">
+    <span class="nav-icon">📅</span>Days
+  </button>
+  <button class="nav-btn" onclick="showNav('budget',this)">
+    <span class="nav-icon">💰</span>Budget
+  </button>
+  <button class="nav-btn" onclick="showNav('currency',this)">
+    <span class="nav-icon">💱</span>Rates
+  </button>
+  <button class="nav-btn" onclick="showNav('packing',this)">
+    <span class="nav-icon">🧳</span>Pack
+  </button>
+  <button class="nav-btn" onclick="showNav('info',this)">
+    <span class="nav-icon">ℹ️</span>Info
+  </button>
+</nav>
+
+
+<script>
+/* ── TAB NAVIGATION ── */
+function showTab(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+function showNav(name, btn) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  btn.classList.add('active');
+  // Sync tab bar
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + name + "'")) b.classList.add('active');
+  });
+}
+
+/* ── DAY DATA ── */
+const days = [
+  {
+    day: 1, date: '25 Jun (Thu)', city: 'Sydney → KL', band: 'band-transit',
+    flag: '✈️', hotel: 'In Transit',
+    weather: { icon: '🌤️', temp: '22°C', desc: 'Sydney mild, fine day', outfit: 'Comfortable travel clothes — layers for plane.' },
+    activities: [
+      { time: '11:00', icon: '🏠', title: 'Leave for Airport', desc: 'Head to Sydney International Airport (T1). Allow plenty of time.' },
+      { time: '13:05', icon: '✈️', title: 'MH 122 Departs SYD', desc: 'Sydney → Kuala Lumpur. Flight: 8h 55m. Seats allocated.', tags: [{t:'Direct flight', cls:'tag-transport'}] },
+      { time: '20:00', icon: '🛬', title: 'Arrive KL (KLIA)', desc: 'Transit: 3h 40m. Stay airside — no need to clear customs.', tags: [{t:'3h 40m transit', cls:'tag-tip'}] },
+      { time: '23:40', icon: '✈️', title: 'MH 20 Departs KUL', desc: 'Kuala Lumpur → Paris CDG. 13h non-stop overnight flight.' },
+    ]
+  },
+  {
+    day: 2, date: '26 Jun (Fri)', city: 'Arrive Paris 🇫🇷', band: 'band-france',
+    flag: '🇫🇷', hotel: 'Airbnb — 26 Rue Scandicci 12, Pantin',
+    weather: { icon: '⛅', temp: '20–23°C', desc: 'Paris — mild, partly cloudy. June evenings pleasant', outfit: 'Light jeans/chinos, t-shirt, light jacket for evening. Comfortable walking shoes — you\'ll walk A LOT today! Smart outfit ready for Moulin Rouge at night (dress up!).' },
+    activities: [
+      { time: '06:40', icon: '🛬', title: 'Arrive Paris CDG', desc: 'Collect luggage. Head to Airbnb — 26 Rue Scandicci 12, 93500 Pantin. Drop bags, freshen up.' },
+      { time: '11:00', icon: '🚇', title: 'Head to Place de la Concorde', desc: 'Walk 10 mins to Église de Pantin metro. Take Line 5 → change to Line 1 at République → Place de la Concorde.', tags: [{t:'Day Travel Pass €22', cls:'tag-cost'}, {t:'Metro Line 5 then 1', cls:'tag-transport'}] },
+      { time: '11:40', icon: '🛥️', title: 'Board Batobus — Place de la Concorde', desc: 'Hop-on hop-off Seine River cruise. Buy day pass at the dock. Glide past all the iconic Paris landmarks at water level!', tags: [{t:'Day pass — free with some tickets', cls:'tag-cost'}, {t:'batobus.com', cls:'tag-link'}] },
+      { time: '12:15', icon: '🏛️', title: 'Hop off: Louvre', desc: 'Stroll through Tuileries Garden. Lunch at a riverside café. Soak it all in — you\'re in Paris!' },
+      { time: '13:45', icon: '🛥️', title: 'Re-board at Louvre → Notre-Dame', desc: 'Board Batobus at Louvre stop.' },
+      { time: '14:00', icon: '⛪', title: 'Hop off: Notre-Dame', desc: 'Walk around the beautifully restored Notre-Dame exterior. Cross Pont Neuf, grab a coffee on the Left Bank.' },
+      { time: '14:45', icon: '🛥️', title: 'Re-board → Tour Eiffel', desc: 'Board at Notre-Dame stop.' },
+      { time: '15:15', icon: '🗼', title: 'Hop off: Eiffel Tower', desc: 'Relax on Champ de Mars lawn. Iconic photos! Stay as long as you like.' },
+      { time: '16:45', icon: '🏠', title: 'Head back to Pantin', desc: 'Line 6 to Nation → Line 5 to Église de Pantin. Arrive ~17:30.', tags: [{t:'~45 min journey', cls:'tag-transport'}] },
+      { time: '17:30', icon: '🚿', title: 'Shower, rest, get ready!', desc: 'Get dressed for Moulin Rouge — this is the big night! Smart/formal attire required. Dress UP! 🌹' },
+      { time: '20:30', icon: '🚇', title: 'Leave for Moulin Rouge', desc: 'Metro Line 5 → Barbès-Rochechouart → change to Line 2 → Blanche station. 1 min walk to door.', tags: [{t:'Arrive by 8:30pm — 30 mins before show', cls:'tag-tip'}] },
+      { time: '21:00', icon: '🎭', title: 'Moulin Rouge Show! 🌹', desc: 'The legendary cabaret at 82 Boulevard de Clichy. 9pm show. Absolutely iconic — enjoy every moment!', tags: [{t:'~$296 p/p · 9 people', cls:'tag-cost'}, {t:'Dress up — formal/smart!', cls:'tag-tip'}] },
+    ]
+  },
+  {
+    day: 3, date: '27 Jun (Sat)', city: 'Paris 🇫🇷', band: 'band-france',
+    flag: '🇫🇷', hotel: 'Airbnb — 26 Rue Scandicci 12, Pantin',
+    weather: { icon: '☀️', temp: '22–26°C', desc: 'Beautiful Paris summer day — sunny with light breeze', outfit: 'Comfortable shoes essential — palace gardens are HUGE! Light summer outfit for daytime. Bring a layer for evening. Saturday = Night Fountain Show at Versailles — magical!' },
+    activities: [
+      { time: '09:30', icon: '🚇', title: 'Depart for Versailles', desc: 'Head to RER C from central Paris. About 1h 20m journey. Aim to arrive by 11am.', tags: [{t:'Day travel pass €22', cls:'tag-cost'}, {t:'RER C from Invalides', cls:'tag-transport'}] },
+      { time: '11:30', icon: '🏰', title: 'Palace of Versailles 🏰', desc: 'Tickets include: Palace + Gardens + Grand Trianon + Petit Trianon with Audio Guide. Fountain show: 11:00–12:00 & 14:30–17:00. 🎆 Saturday Night: Spectacular Night Fountain Show with FIREWORKS at 8:30pm!', tags: [{t:'$160 adult / $22 youth (Kathu)', cls:'tag-cost'}, {t:'Allow 4–5 hours', cls:'tag-tip'}, {t:'Book in advance!', cls:'tag-tip'}] },
+      { time: '15:30', icon: '🚇', title: 'Train to Arc de Triomphe', desc: 'Head back to Paris central. ~55 min by RER/Metro. Walk out onto Champs-Élysées!', tags: [{t:'55 min journey', cls:'tag-transport'}] },
+      { time: '16:30', icon: '🏛️', title: 'Arc de Triomphe & Champs-Élysées', desc: 'Walk the world\'s most famous boulevard. Stop at Ladurée for macarons! Window shopping, street food, people watching.' },
+      { time: '18:30', icon: '🍽️', title: 'Dinner in Paris', desc: 'Dine somewhere nice — Montmartre, Saint-Germain, or near Champs-Élysées. Spoil yourself!' },
+      { time: '20:30', icon: '🏨', title: 'Head back to Pantin', desc: 'Metro back to Airbnb. Rest up — travel day tomorrow!', tags: [{t:'Metro + walk ~45 min', cls:'tag-transport'}] },
+    ]
+  },
+  {
+    day: 4, date: '28 Jun (Sun)', city: 'Paris → Interlaken 🇨🇭', band: 'band-swiss',
+    flag: '🚂', hotel: 'Residence Jungfrau, Interlaken',
+    weather: { icon: '🌤️', temp: '18–24°C', desc: 'Paris morning pleasant, Swiss Alps cooler in evening', outfit: 'Layer up! Morning: light summer outfit for city. Pack a warm fleece/jacket for Interlaken — mountains are much cooler (can be 15°C at night). Comfortable shoes.' },
+    activities: [
+      { time: '09:00', icon: '🧳', title: 'Store Luggage at Gare de Lyon', desc: 'Drop bags at the train station luggage storage — €5.25 per suitcase.', tags: [{t:'€5.25 per bag', cls:'tag-cost'}] },
+      { time: '10:00', icon: '🚇', title: 'Single Trip to Louvre', desc: 'Take Metro to the Louvre. Visit around 11am.', tags: [{t:'Single ticket $4.50', cls:'tag-transport'}] },
+      { time: '11:00', icon: '🏛️', title: 'Louvre Museum', desc: 'World\'s largest art museum. See the Mona Lisa, Venus de Milo. Allow 1.5–2 hours.', tags: [{t:'$40 adult / Free under 18', cls:'tag-cost'}] },
+      { time: '13:00', icon: '⛪', title: 'Sacré-Cœur Basilica', desc: 'Beautiful hilltop basilica in Montmartre. Amazing city views! ~35 min from Louvre.', tags: [{t:'Free entry', cls:'tag-cost'}, {t:'35 min metro', cls:'tag-transport'}] },
+      { time: '15:00', icon: '🧳', title: 'Collect Luggage & Head to Station', desc: 'Pick up bags from Gare de Lyon storage. Get to platform early!' },
+      { time: '16:22', icon: '🚄', title: '🚂 TGV 9219 Departs Paris', desc: 'TGV Duplex Lyria from Paris Gare de Lyon → Basel SBB. 3h 4min. 32-min transit at Basel.', tags: [{t:'Train TGV9219', cls:'tag-transport'}, {t:'Seats allocated', cls:'tag-tip'}] },
+      { time: '19:58', icon: '🔄', title: 'Basel → Interlaken (ICE375)', desc: 'Change at Basel SBB. Intercity Swiss Rail to Interlaken OST.', tags: [{t:'ICE375', cls:'tag-transport'}] },
+      { time: '22:00', icon: '🏨', title: 'Arrive Interlaken — Check In', desc: 'Arrive Interlaken OST. 10 min walk to Residence Jungfrau. Check in and rest!', tags: [{t:'Residence Jungfrau', cls:'tag-tip'}] },
+    ]
+  },
+  {
+    day: 5, date: '29 Jun (Mon)', city: 'Interlaken 🇨🇭', band: 'band-swiss',
+    flag: '🇨🇭', hotel: 'Residence Jungfrau, Interlaken',
+    weather: { icon: '⛅', temp: '16–22°C', desc: 'Swiss Alps — partly cloudy, fresh mountain air', outfit: 'Light layers — jeans + t-shirt + light jacket. Comfortable walking shoes or trainers. Can be breezy by the lake.' },
+    activities: [
+      { time: '09:00', icon: '🏔️', title: 'Explore Lake Brienz', desc: 'Spend the day exploring the stunning turquoise Lake Brienz and Interlaken town centre.' },
+      { time: '10:00', icon: '🚤', title: 'Lake Brienz & City Exploring', desc: 'Walk along the lake. Visit the old town. Photo stops everywhere — this place is STUNNING!', tags: [{t:'Kids can plan their activities', cls:'tag-tip'}] },
+      { time: '15:00', icon: '🛍️', title: 'Interlaken Town Centre', desc: 'Explore the shops, Swiss chocolate stores, and cafes in central Interlaken.' },
+      { time: '18:00', icon: '🏨', title: 'Back to Hotel', desc: 'Return, freshen up, pack for early morning tomorrow.', tags: [{t:'15 min walk', cls:'tag-transport'}] },
+    ]
+  },
+  {
+    day: 6, date: '30 Jun (Tue)', city: 'Interlaken → Zurich 🇨🇭', band: 'band-swiss',
+    flag: '🚂', hotel: 'B&B Hotel Zurich Airport Rumlang',
+    weather: { icon: '🌤️', temp: '18–24°C', desc: 'Moving to Zurich — warmer city', outfit: 'Comfortable travel outfit. Pack jacket in bag. City exploring: smart casual.' },
+    activities: [
+      { time: '10:30', icon: '🧳', title: 'Leave Residence Jungfrau', desc: 'Pack up and head to Interlaken OST station — 10 min walk.' },
+      { time: '11:59', icon: '🚂', title: '🚂 IC819 Departs Interlaken', desc: 'Intercity Swiss Rail from Interlaken Ost → Zurich HB. Direct — 2 hours.', tags: [{t:'IC819 · Direct', cls:'tag-transport'}, {t:'Seats allocated', cls:'tag-tip'}] },
+      { time: '13:58', icon: '🏙️', title: 'Arrive Zurich HB', desc: '25 min to hotel. Check in at B&B Hotel Zurich Airport Rumlang (check-in from 2pm).', tags: [{t:'Check-in from 2pm', cls:'tag-tip'}] },
+      { time: '15:30', icon: '🏛️', title: 'Explore Zurich City', desc: '30 mins to city centre. Visit: Old Town (Altstadt), Bahnhofstrasse, Lake Zurich, Grossmünster church.', tags: [{t:'30 min to centre', cls:'tag-transport'}] },
+      { time: '19:00', icon: '🍽️', title: 'Dinner in Zurich', desc: 'Try Swiss fondue or raclette at a local restaurant — a must!' },
+      { time: '21:00', icon: '🏨', title: 'Return to Hotel', desc: '30 min back to Rumlang hotel.' },
+    ]
+  },
+  {
+    day: 7, date: '1 Jul (Wed)', city: 'Zurich Day Trip 🇨🇭', band: 'band-swiss',
+    flag: '🇨🇭', hotel: 'B&B Hotel Zurich Airport Rumlang',
+    weather: { icon: '☀️', temp: '20–26°C', desc: 'Warm Swiss summer day — great for mountain views', outfit: 'Wear layers! Grindelwald/Lauterbrunnen are much colder than Zurich. Warm jacket, comfortable shoes/boots. Sunscreen — UV is stronger at altitude.' },
+    activities: [
+      { time: '07:30', icon: '🚌', title: 'Head to Tour Pickup', desc: '30 min from hotel to Best of Switzerland Tours AG pickup point. Tour starts at 8am SHARP!', tags: [{t:'30 min from hotel', cls:'tag-transport'}] },
+      { time: '08:00', icon: '🏔️', title: 'Grindelwald, Interlaken & Lauterbrunnen Day Trip', desc: 'Full day guided tour from Zurich. Stunning mountain scenery — Grindelwald valley, Lauterbrunnen waterfalls, Interlaken panoramas. One of the most beautiful places on Earth!', tags: [{t:'$220 p/p', cls:'tag-cost'}, {t:'Best of Switzerland Tours', cls:'tag-link'}, {t:'Wear warm layers!', cls:'tag-tip'}] },
+      { time: '17:00', icon: '🚌', title: 'Return to Zurich', desc: 'Tour drops back to Zurich city area. Return to hotel.' },
+      { time: '19:00', icon: '🍽️', title: 'Dinner & Rest', desc: 'You\'ll be tired after a big day — enjoy a relaxed dinner near hotel.' },
+    ]
+  },
+  {
+    day: 8, date: '2 Jul (Thu)', city: 'Zurich → Salzburg 🇦🇹', band: 'band-austria',
+    flag: '🚂', hotel: 'Best Western Hotel am Walserberg, Salzburg',
+    weather: { icon: '☀️', temp: '22–27°C', desc: 'Austrian summer — sunny and warm', outfit: 'Smart casual for Mozart concert evening. Morning: comfortable travel outfit. Evening: dress up a bit — it\'s a concert at Mirabell Palace!' },
+    activities: [
+      { time: '06:30', icon: '🧳', title: 'Leave by 7am', desc: 'Early start! 25 min from hotel to Zurich HB station.' },
+      { time: '07:32', icon: '🚂', title: '🚂 EC97 Departs Zurich', desc: 'EuroCity to München HBF, then Regional Express RE79019 to Salzburg. Total: ~4h 44m. 1 connection.', tags: [{t:'EC97 · 7:32am', cls:'tag-transport'}, {t:'Change in Munich', cls:'tag-tip'}, {t:'Seats allocated', cls:'tag-tip'}] },
+      { time: '11:16', icon: '🔄', title: 'Change at München HBF', desc: 'Platform change — 31 min transit. Catch Regional Express RE79019 at 11:47am to Salzburg.' },
+      { time: '14:00', icon: '🏨', title: 'Arrive Salzburg — Check In', desc: 'Uber from Salzburg HBF to Best Western Hotel am Walserberg (~30 min). Check in by 3:30–4pm.', tags: [{t:'Uber from station', cls:'tag-transport'}] },
+      { time: '17:00', icon: '🏛️', title: 'Explore Salzburg Old Town', desc: 'Walk the beautiful baroque old town — birthplace of Mozart! Browse Getreidegasse street.' },
+      { time: '19:30', icon: '🍽️', title: 'Dinner before Concert', desc: 'Dine in Old Town before the Mozart Concert.' },
+      { time: '20:00', icon: '🎻', title: 'Mozart Concert at Mirabell Palace 🎻', desc: '90-minute classical concert in the stunning Mirabell Palace. Smart casual attire. Truly unforgettable!', tags: [{t:'$80 p/p', cls:'tag-cost'}, {t:'90 minutes', cls:'tag-tip'}, {t:'Smart casual dress', cls:'tag-tip'}] },
+    ]
+  },
+  {
+    day: 9, date: '3 Jul (Fri)', city: 'Salzburg 🇦🇹', band: 'band-austria',
+    flag: '🇦🇹', hotel: 'Best Western Hotel am Walserberg, Salzburg',
+    weather: { icon: '☀️', temp: '22–28°C', desc: 'Warm Austrian summer day — perfect for outdoor sightseeing', outfit: 'Comfortable walking shoes are essential — both tours involve walking. Layers for the fortress (can be breezy). Light summer clothes + jacket.' },
+    activities: [
+      { time: '08:30', icon: '🎵', title: 'Head to Sound of Music Tour Pickup', desc: 'Meet at Hubert-Sattler-Gasse 1, 5020 Salzburg. ~25 min from hotel.', tags: [{t:'25 min from hotel', cls:'tag-transport'}] },
+      { time: '09:15', icon: '🎼', title: 'Sound of Music Tour 🎵', desc: '4-hour guided tour visiting all the famous filming locations — Mirabell Gardens, Lake Wolfgang, Leopoldskron Palace, Mondsee church. The hills are alive!', tags: [{t:'$130 p/p', cls:'tag-cost'}, {t:'4 hours', cls:'tag-tip'}] },
+      { time: '13:30', icon: '🍽️', title: 'Lunch in Old Town', desc: 'Grab lunch in Salzburg Old Town after the tour.' },
+      { time: '14:30', icon: '🏰', title: 'Hohensalzburg Fortress', desc: 'Take the funicular up to the fortress (ticket includes return ride). One of Europe\'s largest and best-preserved medieval castles. Amazing views of Salzburg!', tags: [{t:'$35 p/p', cls:'tag-cost'}, {t:'Anytime funicular ride included', cls:'tag-tip'}, {t:'Open 8:30am–8pm', cls:'tag-tip'}] },
+      { time: '17:00', icon: '🌅', title: 'Sunset Views from Fortress', desc: 'Stay for the golden hour — sunset from the fortress is SPECTACULAR.' },
+      { time: '18:30', icon: '🏨', title: 'Return to Hotel', desc: '25 min back to hotel. Rest up — big travel day tomorrow!' },
+    ]
+  },
+  {
+    day: 10, date: '4 Jul (Sat)', city: 'Salzburg → Vienna 🇦🇹', band: 'band-austria',
+    flag: '🚂', hotel: 'Garner Hotel Vienna Prinz Eugen by IHG',
+    weather: { icon: '☀️', temp: '24–29°C', desc: 'Hot summer day — Vienna can be very warm in July', outfit: 'Light summer clothes. Vienna is a city — comfortable shoes for evening exploring. Keep smart casual outfit ready for Vienna life!' },
+    activities: [
+      { time: '09:00', icon: '🏰', title: 'Morning in Salzburg', desc: 'Optional: explore any sights you missed. Consider the Salzburg Card ($85/72hrs) for last-minute extras.' },
+      { time: '12:00', icon: '🍽️', title: 'Lunch & Explore', desc: 'Final lunch in Salzburg. Grab some Mozart Kugeln chocolates to take home!' },
+      { time: '15:30', icon: '🧳', title: 'Head to Salzburg HBF', desc: '20 min to train station from hotel.' },
+      { time: '16:07', icon: '🚂', title: '🚂 RJX19915 to Vienna', desc: 'Railjet Xpress from Salzburg HBF → Wien HBF. 2h 25min. Direct!', tags: [{t:'RJX19915 · Direct', cls:'tag-transport'}, {t:'Seats allocated', cls:'tag-tip'}] },
+      { time: '18:32', icon: '🏨', title: 'Arrive Vienna — Check In', desc: 'Wien HBF is 5 min walk to Garner Hotel Vienna Prinz Eugen by IHG. Check in from 3pm. Walk around the area in the evening.', tags: [{t:'5 min walk from station', cls:'tag-transport'}, {t:'Check-in from 3pm', cls:'tag-tip'}] },
+      { time: '19:30', icon: '🏛️', title: 'Explore Vienna Evening', desc: 'Walk around the Ring Road, Belvedere Palace gardens, coffee at a Viennese café.' },
+    ]
+  },
+  {
+    day: 11, date: '5 Jul (Sun)', city: 'Vienna 🇦🇹', band: 'band-austria',
+    flag: '🇦🇹', hotel: 'Garner Hotel Vienna Prinz Eugen by IHG',
+    weather: { icon: '☀️', temp: '25–30°C', desc: 'Hot summer day in Vienna — Bratislava will be similar', outfit: 'Light summer clothes, comfortable shoes (lots of walking!). Sun hat + sunscreen for outdoor sightseeing. Carry a water bottle — it\'ll be warm!' },
+    activities: [
+      { time: '07:30', icon: '🚌', title: 'Tour Pickup from Hotel', desc: '8am start — pick up from Garner Hotel. 12.5 hour tour! Big day ahead!', tags: [{t:'Pickup from hotel', cls:'tag-transport'}] },
+      { time: '08:00', icon: '🏰', title: 'Bratislava & Budapest Day Trip 🌍', desc: 'Full guided day trip: Vienna → Bratislava (Slovakia) → Hungarian countryside → back to Vienna. Amazing value — see 3 countries in 1 day!', tags: [{t:'$301 p/p', cls:'tag-cost'}, {t:'12.5 hours', cls:'tag-tip'}, {t:'Includes pickup/dropoff', cls:'tag-tip'}] },
+      { time: '20:30', icon: '🏨', title: 'Return to Hotel', desc: 'Drop off at hotel. Rest — it\'s been a massive day!' },
+    ]
+  },
+  {
+    day: 12, date: '6 Jul (Mon)', city: 'Vienna → Munich 🇩🇪', band: 'band-germany',
+    flag: '🚂', hotel: 'Classik Hotel Martinshof, Messe München',
+    weather: { icon: '🌤️', temp: '20–25°C', desc: 'Comfortable summer day — good for final Vienna stroll', outfit: 'Comfortable travel clothes. Munich is casual city — jeans + t-shirt + sneakers perfect.' },
+    activities: [
+      { time: '09:00', icon: '🏛️', title: 'Vienna Self-Guided Morning', desc: 'Explore Vienna at your own pace: St. Stephen\'s Cathedral, Hofburg Palace, Naschmarkt, Belvedere.', tags: [{t:'Free exploring', cls:'tag-tip'}] },
+      { time: '12:00', icon: '🍽️', title: 'Lunch & Head to Station', desc: 'Last meal in Vienna. Walk to Wien HBF — 5 min from hotel.' },
+      { time: '14:28', icon: '🚂', title: '🚂 ICE1212 to Munich', desc: 'OBB ICE from Wien HBF → München HBF. 4h 43min. Direct!', tags: [{t:'ICE1212 · Direct', cls:'tag-transport'}, {t:'Dep 14:28 · Arr 18:45', cls:'tag-tip'}, {t:'Seats allocated', cls:'tag-tip'}] },
+      { time: '18:45', icon: '🏨', title: 'Arrive Munich — Taxi to Hotel', desc: 'Taxi from München HBF to Classik Hotel Martinshof (~20 min). Check in from 3pm. Chill or walk to Riemer Park nearby.', tags: [{t:'Taxi from station', cls:'tag-transport'}, {t:'Check-in from 3pm', cls:'tag-tip'}] },
+    ]
+  },
+  {
+    day: 13, date: '7 Jul (Tue)', city: 'Munich 🇩🇪', band: 'band-germany',
+    flag: '🇩🇪', hotel: 'Classik Hotel Martinshof, Messe München',
+    weather: { icon: '⛅', temp: '18–24°C', desc: 'Munich summer — partly cloudy, pleasant', outfit: 'Casual — jeans, t-shirt, sneakers. The Dachau site is outdoors so bring a light jacket. Comfortable shoes essential. Bring a rain jacket just in case.' },
+    activities: [
+      { time: '09:30', icon: '🚕', title: 'Uber to Tour Meeting Point', desc: 'Meet at Kashgar Uyghur Restaurant, Dachauer Str. 4, 80335 München. ~20 min from hotel. Tour at 10:15am.', tags: [{t:'20 min from hotel', cls:'tag-transport'}] },
+      { time: '10:15', icon: '🕊️', title: 'Dachau Memorial Site Half-Day Tour', desc: 'Deeply moving 5-hour guided visit to Dachau Concentration Camp Memorial. Important historical experience. Take time to reflect.', tags: [{t:'$89 p/p', cls:'tag-cost'}, {t:'5 hours', cls:'tag-tip'}, {t:'Respectful attire', cls:'tag-tip'}] },
+      { time: '15:30', icon: '🍺', title: 'Munich City & Beer Garden', desc: 'Explore central Munich: Marienplatz, Hofbräuhaus, English Garden beer garden. Try a Masskrug (1L beer)!' },
+      { time: '19:00', icon: '🍽️', title: 'Dinner — Traditional Bavarian', desc: 'Try Schnitzel, pretzels, weisswurst. Hofbräuhaus is iconic (touristy but fun)!' },
+    ]
+  },
+  {
+    day: 14, date: '8 Jul (Wed)', city: 'Munich — Free Day + Night Train 🇩🇪', band: 'band-germany',
+    flag: '🇩🇪', hotel: 'Classik Hotel Martinshof → Night Train',
+    weather: { icon: '☀️', temp: '20–27°C', desc: 'Warm Munich summer day', outfit: 'Casual summer — enjoy your last Munich day! Pack night train essentials in a small bag. Travel pillow & eye mask are your best friends tonight!' },
+    activities: [
+      { time: '09:00', icon: '🚗', title: 'Autobahn Experience!', desc: 'Head out on the famous German Autobahn — no speed limits on unrestricted sections. Absolutely thrilling! Arrange a car rental or join the friends.', tags: [{t:'Car rental recommended', cls:'tag-tip'}] },
+      { time: '12:00', icon: '🤝', title: 'Meet Friends / Free Time', desc: 'Catch up with local friends in Munich or explore freely.' },
+      { time: '14:00', icon: '🏙️', title: 'Munich City Sightseeing', desc: 'BMW Museum, Olympic Park (free to walk around), Viktualienmarkt, Neues Rathaus (beautiful City Hall), English Garden.' },
+      { time: '18:00', icon: '🍺', title: 'Final Munich Dinner & Beer Garden', desc: 'Last Bavarian meal — pretzels, schnitzel, weisswurst. One last Masskrug (1L beer) at a beer garden! Prost! 🍻' },
+      { time: '21:00', icon: '🧳', title: 'Pack Night Train Bag & Check Out', desc: 'Pack an overnight bag with essentials — travel pillow, eye mask, change of clothes. Store large luggage in the train\'s luggage area.', tags: [{t:'Travel pillow essential!', cls:'tag-tip'}] },
+      { time: '22:20', icon: '🚶', title: 'Walk to München HBF', desc: 'Head to the main station. Night Jet departs at 23:00 — arrive at least 30 mins early. Check the platform!' },
+      { time: '23:00', icon: '🌙', title: '🌙 Night Jet NJ420 to Amsterdam', desc: 'NightJet sleeper train departs München HBF → Amsterdam Centraal. 10h 58min overnight. 4-berth cabin compartments. See Trains tab for your berth assignment!', tags: [{t:'NJ420 · Dep 23:00', cls:'tag-transport'}, {t:'Arrive Amsterdam 10:00am Thu', cls:'tag-tip'}, {t:'4-berth berths allocated', cls:'tag-tip'}] },
+    ]
+  },
+  {
+    day: 15, date: '10 Jul (Thu)', city: 'Arrive Amsterdam 🇳🇱', band: 'band-netherlands',
+    flag: '🇳🇱', hotel: 'Best Western Amsterdam',
+    weather: { icon: '🌤️', temp: '18–22°C', desc: 'Amsterdam — mild with possible light showers', outfit: 'Layers! Amsterdam can be breezy. Light jeans + t-shirt + light jacket. Rain jacket handy. Comfortable shoes — cobblestone streets and LOTS of walking today!' },
+    activities: [
+      { time: '10:00', icon: '🛬', title: 'Arrive Amsterdam Centraal', desc: 'Off the night train! Freshen up at the station. Head to Best Western Amsterdam — 20 min journey. Check in from 3pm; drop bags and head straight into the city!', tags: [{t:'20 min to hotel', cls:'tag-transport'}, {t:'Check-in from 3pm', cls:'tag-tip'}] },
+      { time: '11:00', icon: '🛍️', title: 'Jordaan District & City Sightseeing', desc: 'Amsterdam\'s most charming neighbourhood. Boutique shops, galleries, cafés, the famous Nine Streets (De 9 Straatjes). Also check out Anne Frank House area.' },
+      { time: '13:00', icon: '🍔', title: 'Lunch at Foodhallen', desc: 'Amsterdam\'s incredible covered food market — Poffertjes, herring sandwiches, stroopwafels, international cuisine. Instagram heaven!' },
+      { time: '14:30', icon: '🚴', title: 'Explore City / Sightseeing', desc: 'Rent bikes or walk — canals, Vondelpark, Rijksmuseum exterior, Flower Market. Soak in the unique Amsterdam atmosphere!' },
+      { time: '15:00', icon: '🌷', title: 'Zaanse Schans Windmill Tour — 3pm', desc: '5.5-hour guided tour from Amsterdam: Zaanse Schans windmills, Volendam fishing village & Marken island. Pickup from Busservice IJmuiden, Amsterdam. ICONIC Dutch experience!', tags: [{t:'$85 p/p', cls:'tag-cost'}, {t:'5.5 hours · Departs 3pm', cls:'tag-tip'}, {t:'getyourguide.com', cls:'tag-link'}, {t:'Book in advance!', cls:'tag-tip'}] },
+      { time: '20:30', icon: '🚶', title: 'Evening Walk — Canals & City', desc: 'After the tour, walk along the famous canals. Explore cafes and the beautiful evening atmosphere. Amsterdam at night is magical!' },
+      { time: '22:00', icon: '🏨', title: 'Return to Hotel', desc: 'Rest up — departure for London early tomorrow morning!' },
+    ]
+  },
+  {
+    day: 16, date: '11 Jul (Sat)', city: 'Amsterdam → London 🇬🇧', band: 'band-uk',
+    flag: '🚂', hotel: 'Eurotraveller Hotel Premier Tower Bridge, London',
+    weather: { icon: '🌤️', temp: '20–24°C', desc: 'Moving to London — warm British summer', outfit: 'Smart casual — heading to London + Annie dinner tonight. Keep smart outfit accessible. London is fashion-forward! Comfortable shoes for tube travel.' },
+    activities: [
+      { time: '07:30', icon: '🧳', title: 'Check Out & Head to Station', desc: 'Check out of Best Western. 20 min to Amsterdam Centraal. ⚠️ Arrive 1 HOUR EARLY — border control for Eurostar!' },
+      { time: '08:40', icon: '🚂', title: '🚂 Eurostar ES9125 to London', desc: 'Eurostar from Amsterdam Centraal → London St Pancras International. 4h 52min. Go through French/UK border control on departure.', tags: [{t:'ES9125 · Dep 8:40am', cls:'tag-transport'}, {t:'⚠️ Arrive 1hr early!', cls:'tag-tip'}, {t:'Seats allocated', cls:'tag-tip'}] },
+      { time: '11:57', icon: '🇬🇧', title: 'Arrive London St Pancras!', desc: 'Welcome to London! 20 min tube to hotel. Check in from 2pm.', tags: [{t:'Tube to hotel', cls:'tag-transport'}] },
+      { time: '13:00', icon: '🏨', title: 'Check In — Tower Bridge Hotel', desc: 'Eurotraveller Hotel Premier Tower Bridge. London Bridge / Tower Bridge area — fantastic location!' },
+      { time: '18:30', icon: '🚂', title: 'Train to Raynes Park', desc: 'Catch train to Raynes Park for Annie dinner — ~1 hour journey. Ask Elisha for train details!', tags: [{t:'~1 hour train ride', cls:'tag-transport'}] },
+      { time: '19:30', icon: '🍽️', title: 'Annie Dinner — Raynes Park', desc: 'Family dinner with Annie. Lovely home-cooked welcome to London!' },
+      { time: '21:30', icon: '🚕', title: 'Taxi Back to Hotel', desc: 'Take a taxi back — ~35 min. (Train also available if preferred.)', tags: [{t:'~35 min taxi', cls:'tag-transport'}] },
+    ]
+  },
+  {
+    day: 17, date: '12 Jul (Sun)', city: 'London 🇬🇧', band: 'band-uk',
+    flag: '🇬🇧', hotel: 'Eurotraveller Hotel Premier Tower Bridge, London',
+    weather: { icon: '☀️', temp: '20–25°C', desc: 'Sunny London summer day — rare treat! Enjoy it!', outfit: 'Light summer outfit — this is a beautiful day to be in London! Layers for the evening. Comfortable shoes — LOTS of walking today. Bring a small day bag.' },
+    activities: [
+      { time: '09:30', icon: '🦁', title: 'Trafalgar Square', desc: 'Start at Trafalgar Square — Nelson\'s Column, National Gallery (free!), lion statues, street performers.' },
+      { time: '10:30', icon: '⛪', title: 'Westminster Abbey', desc: 'Where kings and queens are crowned and buried. Absolutely stunning Gothic architecture.', tags: [{t:'Book tickets in advance', cls:'tag-tip'}] },
+      { time: '12:00', icon: '🏛️', title: 'Houses of Parliament & Big Ben', desc: 'Walk along the Thames from Westminster Bridge. Iconic views of Big Ben.' },
+      { time: '13:00', icon: '🍽️', title: 'Lunch — Dalloway Terrace', desc: 'Lovely garden restaurant for lunch. Bloomsbury area — book in advance!', tags: [{t:'Book in advance', cls:'tag-tip'}] },
+      { time: '14:30', icon: '🌉', title: 'London Bridge & Tower Bridge Walk', desc: 'Walk along the South Bank. London Bridge, Borough Market, Tower Bridge — stunning!' },
+      { time: '16:00', icon: '🏰', title: 'Tower of London (exterior)', desc: 'Walk around the famous Tower of London. Beefeaters, Crown Jewels inside (book if keen).' },
+      { time: '17:30', icon: '🚶', title: 'Walk Along the Thames', desc: 'Southbank walk — London Eye views, street performers, Tate Modern, Borough Market.' },
+      { time: '19:30', icon: '🍽️', title: 'Dinner near Hotel', desc: 'Plenty of great restaurants near Tower Bridge area.' },
+    ]
+  },
+  {
+    day: 18, date: '13 Jul (Mon)', city: 'London — Harry Potter 🧙', band: 'band-uk',
+    flag: '🇬🇧', hotel: 'Eurotraveller Hotel Premier Tower Bridge, London',
+    weather: { icon: '⛅', temp: '19–23°C', desc: 'Mild London day — Warner Bros studios are indoors!', outfit: 'Casual, fun! This is Harry Potter day — wear your Hogwarts colours if you like! Comfortable shoes (lots of walking inside studios). Studios are cool inside — light layer.' },
+    activities: [
+      { time: '08:00', icon: '🚂', title: 'Leave for Warner Bros Studio', desc: 'Take tube to Euston, then train to Watford Junction. Bus from station to studios. Allow 1.5 hours each way!', tags: [{t:'1.5 hours each way', cls:'tag-tip'}, {t:'Train from Euston', cls:'tag-transport'}] },
+      { time: '10:00', icon: '🧙', title: 'Harry Potter: Warner Bros Studio Tour 🎬', desc: 'See the actual sets, costumes, props from all 8 films. Diagon Alley, Great Hall, Hogwarts Express, Butterbeer! Allow 3–4 hours minimum.', tags: [{t:'~$115 p/p', cls:'tag-cost'}, {t:'Book well in advance!', cls:'tag-tip'}, {t:'wbstudiotour.co.uk', cls:'tag-link'}] },
+      { time: '14:00', icon: '🛍️', title: 'Studio Shop & Butterbeer', desc: 'Spend time in the gift shop. Try Butterbeer! Buy souvenirs.' },
+      { time: '16:00', icon: '🚂', title: 'Return to Central London', desc: '1.5 hours back to the hotel via Watford Junction and Euston.' },
+      { time: '18:30', icon: '🍕', title: 'Dinner in London', desc: 'Relax after the big day — pizza/pasta somewhere easy near hotel.' },
+    ]
+  },
+  {
+    day: 19, date: '14 Jul (Tue)', city: 'London — Free Day! 🇬🇧', band: 'band-uk',
+    flag: '🇬🇧', hotel: 'Eurotraveller Hotel Premier Tower Bridge, London',
+    weather: { icon: '🌤️', temp: '21–26°C', desc: 'Lovely summer day — free time in London!', outfit: 'Whatever you feel like! Girls\' day out — dress up or dress down. Oxford Street is huge for fashion. Comfortable shoes no matter what!' },
+    activities: [
+      { time: '10:00', icon: '🎉', title: 'FREE TIME — Yeah!!!! Yippppeeeee!!!!', desc: 'As per the plan: "Free time..... yeah.... yippppeeeee !!!! and frantic packing begins....!!!!" 😂' },
+      { time: '10:00', icon: '👗', title: 'Girls\' Day Out — Elisha plays Tour Guide!', desc: 'Shopping! London\'s best: Oxford Street, Carnaby Street, Covent Garden, Kings Road, Portobello Road Market (if Saturday — check!)', tags: [{t:'Elisha knows London!', cls:'tag-tip'}] },
+      { time: '12:00', icon: '🍽️', title: 'Lunch — London Specialties', desc: 'Try a proper Full English, fish & chips, or a Pret A Manger! Borough Market if not been yet.' },
+      { time: '14:00', icon: '🎡', title: 'Optional: London Eye', desc: 'Take a spin on the London Eye for panoramic views over the whole city!', tags: [{t:'Book in advance', cls:'tag-tip'}] },
+      { time: '18:00', icon: '🧳', title: 'PACK!', desc: '⚠️ Don\'t forget to pack! Flight is TOMORROW EVENING. Weigh your bags — UK shops will be full of souvenirs!' },
+      { time: '20:00', icon: '🍽️', title: 'Final Group Dinner', desc: 'Last dinner together as a group! Choose somewhere special to celebrate an amazing trip!' },
+    ]
+  },
+  {
+    day: 20, date: '15 Jul (Wed)', city: 'London → KL (Depart) ✈️', band: 'band-transit',
+    flag: '✈️', hotel: 'In Transit',
+    weather: { icon: '☀️', temp: '20°C', desc: 'London — warm last day', outfit: 'Comfortable travel clothes for the long-haul flight. Layer up — planes are cold! Keep one nice outfit easily accessible if needed.' },
+    activities: [
+      { time: '10:00', icon: '🛍️', title: 'Final London Shopping / Sightseeing', desc: 'Last chance to see anything you missed! Buy remaining souvenirs and gifts.' },
+      { time: '15:00', icon: '🧳', title: 'Head to Hotel for Bags', desc: 'Collect luggage from hotel storage / room. Check out.' },
+      { time: '17:00', icon: '🚇', title: 'Leave for Heathrow Airport', desc: 'Take Tube (Piccadilly Line) or express train/taxi to LHR. Allow 1.5 hours. Flight check-in opens 3hrs before departure.', tags: [{t:'Allow 1.5 hours to airport', cls:'tag-tip'}, {t:'Piccadilly Line from central London', cls:'tag-transport'}] },
+      { time: '21:35', icon: '✈️', title: 'MH 1 Departs London (LHR)', desc: 'Malaysia Airlines MH1 → Kuala Lumpur. 13h 15min. Direct overnight flight.', tags: [{t:'Dep 21:35 · Seats allocated', cls:'tag-transport'}] },
+    ]
+  },
+  {
+    day: 21, date: '16 Jul (Thu)', city: 'KL → Sydney ✈️', band: 'band-transit',
+    flag: '✈️', hotel: 'In Transit / Home soon!',
+    weather: { icon: '🌤️', temp: 'KL: 30°C', desc: 'Tropical KL transit. Sydney: winter (~14°C)', outfit: 'Pack a warm jumper/jacket accessible for Sydney arrival — it\'s winter back home! Have warm clothes in your carry-on.' },
+    activities: [
+      { time: '17:50', icon: '🛬', title: 'Arrive Kuala Lumpur (KLIA)', desc: 'Transit: 2h 10m. Stay airside.' },
+      { time: '20:00', icon: '✈️', title: 'MH 251 Departs KUL', desc: 'Malaysia Airlines MH251 → Sydney. 8h 25min. Last flight home!', tags: [{t:'Dep 20:00 · Seats allocated', cls:'tag-transport'}] },
+    ]
+  },
+  {
+    day: 22, date: '17 Jul (Fri)', city: 'HOME — Sydney! 🏠', band: 'band-transit',
+    flag: '🏠', hotel: 'HOME!',
+    weather: { icon: '❄️', temp: '14°C', desc: 'Sydney winter — cold compared to Europe! Brrr.', outfit: 'Warm jacket ready in carry-on — it\'ll be winter in Sydney. You\'ve earned the comfiest clothes possible! 🧥' },
+    activities: [
+      { time: '06:25', icon: '🛬', title: 'Arrive Sydney — HOME! 🎉', desc: 'Welcome home! Collect luggage, go through customs and quarantine (declare anything!). Reunite with friends/family. REST!', tags: [{t:'AMAZING TRIP COMPLETE!', cls:'tag-tip'}] },
+    ]
+  },
+];
+
+/* ── BUILD ITINERARY ── */
+function buildItinerary() {
+  const container = document.getElementById('dayList');
+  days.forEach(d => {
+    const card = document.createElement('div');
+    card.className = 'day-card';
+    card.id = 'day-' + d.day;
+
+    const previewActs = d.activities.slice(0,2).map(a => a.title).join(' · ');
+
+    let activitiesHTML = '';
+    d.activities.forEach(a => {
+      let tagsHTML = '';
+      if (a.tags) {
+        tagsHTML = '<div class="activity-tags">' + a.tags.map(t => `<span class="tag ${t.cls}">${t.t}</span>`).join('') + '</div>';
+      }
+      activitiesHTML += `
+        <div class="activity-block">
+          <div class="activity-time">${a.time || ''}</div>
+          <div class="activity-icon">${a.icon}</div>
+          <div class="activity-content">
+            <div class="activity-title">${a.title}</div>
+            ${a.desc ? `<div class="activity-desc">${a.desc}</div>` : ''}
+            ${tagsHTML}
+          </div>
+        </div>`;
+    });
+
+    const mapQ = encodeURIComponent(d.city.replace(/[🇫🇷🇨🇭🇦🇹🇩🇪🇳🇱🇬🇧✈️🚂🏠]/g,'').trim());
+
+    card.innerHTML = `
+      <div class="day-band ${d.band}"></div>
+      <div class="day-card-header" onclick="toggleDay(this.parentElement)">
+        <div class="day-num-badge">D${d.day}</div>
+        <div class="day-card-meta">
+          <div class="day-card-city">${d.flag} ${d.city}</div>
+          <div class="day-card-date">${d.date}</div>
+        </div>
+        <span class="day-card-expand">▼</span>
+      </div>
+      <div class="day-card-preview">${previewActs}</div>
+      <div class="day-detail">
+        <!-- Weather -->
+        <div class="weather-strip">
+          <div class="weather-icon">${d.weather.icon}</div>
+          <div class="weather-info">
+            <div class="weather-temp">${d.weather.temp}</div>
+            <div class="weather-desc">${d.weather.desc}</div>
+          </div>
+        </div>
+        <!-- Outfit -->
+        <div style="background:#f0f7f0;padding:10px 16px;font-size:12px;color:#2d5a2d;border-bottom:1px solid var(--border);">
+          <strong>👗 What to wear:</strong> ${d.weather.outfit}
+        </div>
+        <!-- Hotel -->
+        <div class="hotel-strip">
+          <span>🏨</span><span>${d.hotel}</span>
+        </div>
+        <!-- Activities -->
+        ${activitiesHTML}
+        <!-- Map link -->
+        <a href="https://maps.google.com/?q=${mapQ}" target="_blank" style="display:block;background:var(--navy);color:var(--gold);text-align:center;padding:11px;font-size:12px;font-weight:600;letter-spacing:1px;text-decoration:none;text-transform:uppercase;">🗺 Open in Google Maps</a>
+      </div>`;
+
+    container.appendChild(card);
+  });
+}
+
+function toggleDay(card) {
+  card.classList.toggle('open');
+}
+
+function scrollToDay() {
+  // Calculate trip day based on current date
+  const tripStart = new Date('2026-06-25');
+  const today = new Date();
+  const dayNum = Math.floor((today - tripStart) / 86400000) + 1;
+  const clampedDay = Math.max(1, Math.min(23, dayNum));
+  const el = document.getElementById('day-' + clampedDay);
+  if (el) {
+    showNav('itinerary', document.querySelectorAll('.nav-btn')[1]);
+    setTimeout(() => {
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      el.classList.add('open');
+    }, 100);
+  }
+}
+
+/* ── BUILD TRAINS ── */
+const trains = [
+  {
+    date: '28 Jun', from: 'Paris Gare de Lyon', to: 'Basel SBB', type: 'TGV Duplex Lyria',
+    num: 'TGV9219', dep: '16:22', arr: '19:26', dur: '3h 4min', stops: '1 stop (Basel)',
+    mapQ: 'Paris+Gare+de+Lyon',
+    seats: [
+      {n:'Anju',c:'7',s:'128'},{n:'Rosie',c:'7',s:'131'},{n:'Miller',c:'7',s:'132'},
+      {n:'Vani',c:'7',s:'133'},{n:'Mary',c:'7',s:'134'},{n:'Shankar',c:'7',s:'135'},
+      {n:'Anoop',c:'7',s:'136'},{n:'Bhadra',c:'7',s:'137'},{n:'Shiv',c:'7',s:'138'},
+      {n:'Vivian',c:'7',s:'141'},{n:'Leia',c:'7',s:'142'},{n:'Anna',c:'7',s:'143'},{n:'Elisha',c:'7',s:'144'},
+    ]
+  },
+  {
+    date: '28 Jun', from: 'Basel SBB', to: 'Interlaken OST', type: 'Intercity Swiss Rail',
+    num: 'ICE375', dep: '19:58', arr: '22:00', dur: '2h 2min', stops: 'Direct',
+    mapQ: 'Basel+SBB',
+    seats: [
+      {n:'Anju',c:'7',s:'128'},{n:'Rosie',c:'7',s:'131'},{n:'Miller',c:'7',s:'132'},
+      {n:'Vani',c:'7',s:'133'},{n:'Mary',c:'7',s:'134'},{n:'Shankar',c:'7',s:'135'},
+      {n:'Anoop',c:'7',s:'136'},{n:'Bhadra',c:'7',s:'137'},{n:'Shiv',c:'7',s:'138'},
+      {n:'Vivian',c:'7',s:'141'},{n:'Leia',c:'7',s:'142'},{n:'Anna',c:'7',s:'143'},{n:'Elisha',c:'7',s:'144'},
+    ]
+  },
+  {
+    date: '30 Jun', from: 'Interlaken OST', to: 'Zurich HB', type: 'Intercity Swiss Rail',
+    num: 'IC819', dep: '11:59', arr: '13:58', dur: '2h', stops: 'Direct',
+    mapQ: 'Interlaken+Ost+station',
+    seats: [
+      {n:'Anju',c:'5',s:'151'},{n:'Rosie',c:'5',s:'152'},{n:'Miller',c:'5',s:'153'},
+      {n:'Vani',c:'5',s:'154'},{n:'Mary',c:'5',s:'155'},{n:'Shankar',c:'5',s:'156'},
+      {n:'Anoop',c:'5',s:'157'},{n:'Bhadra',c:'5',s:'191'},{n:'Shiv',c:'5',s:'192'},
+      {n:'Vivian',c:'5',s:'193'},{n:'Leia',c:'5',s:'194'},{n:'Anna',c:'5',s:'195'},{n:'Elisha',c:'5',s:'198'},
+    ]
+  },
+  {
+    date: '2 Jul', from: 'Zurich HB', to: 'Salzburg HBF', type: 'EuroCity (change at Munich)',
+    num: 'EC97 → RE79019', dep: '07:32', arr: '~13:15', dur: '~5h 43min', stops: 'Change Munich',
+    mapQ: 'Zurich+HB+station',
+    seats: [
+      {n:'Anju',c:'4',s:'84'},{n:'Rosie',c:'4',s:'85'},{n:'Miller',c:'4',s:'86'},
+      {n:'Vani',c:'4',s:'87'},{n:'Mary',c:'4',s:'88'},{n:'Shankar',c:'4',s:'92'},
+      {n:'Anoop',c:'4',s:'98'},{n:'Bhadra',c:'4',s:'91'},{n:'Shiv',c:'4',s:'93'},
+      {n:'Vivian',c:'4',s:'94'},{n:'Leia',c:'4',s:'95'},{n:'Anna',c:'4',s:'96'},{n:'Elisha',c:'4',s:'97'},
+    ]
+  },
+  {
+    date: '4 Jul', from: 'Salzburg HBF', to: 'Wien HBF (Vienna)', type: 'Railjet Xpress',
+    num: 'RJX19915', dep: '16:07', arr: '18:32', dur: '2h 25min', stops: 'Direct',
+    mapQ: 'Salzburg+Hauptbahnhof',
+    seats: [
+      {n:'Anju',c:'21',s:'81'},{n:'Rosie',c:'21',s:'82'},{n:'Miller',c:'21',s:'83'},
+      {n:'Vani',c:'21',s:'84'},{n:'Mary',c:'21',s:'85'},{n:'Shankar',c:'21',s:'86'},
+      {n:'Anoop',c:'21',s:'87'},{n:'Bhadra',c:'24',s:'41'},{n:'Shiv',c:'24',s:'43'},
+      {n:'Vivian',c:'24',s:'44'},{n:'Leia',c:'24',s:'45'},{n:'Anna',c:'24',s:'46'},{n:'Elisha',c:'24',s:'47'},
+    ]
+  },
+  {
+    date: '6 Jul', from: 'Wien HBF (Vienna)', to: 'München HBF (Munich)', type: 'OBB ICE',
+    num: 'ICE1212', dep: '14:28', arr: '18:45', dur: '4h 43min', stops: 'Direct',
+    mapQ: 'Wien+Hauptbahnhof',
+    seats: [
+      {n:'Anju',c:'21',s:'81'},{n:'Rosie',c:'21',s:'82'},{n:'Miller',c:'21',s:'83'},
+      {n:'Vani',c:'21',s:'84'},{n:'Mary',c:'21',s:'85'},{n:'Shankar',c:'21',s:'87'},
+      {n:'Anoop',c:'21',s:'88'},{n:'Bhadra',c:'21',s:'54'},{n:'Shiv',c:'21',s:'55'},
+      {n:'Vivian',c:'21',s:'56'},{n:'Leia',c:'21',s:'57'},{n:'Anna',c:'21',s:'58'},{n:'Elisha',c:'21',s:'64'},
+    ]
+  },
+  {
+    date: '8 Jul (Night)', from: 'München HBF', to: 'Amsterdam Centraal', type: 'NightJet Sleeper 🌙',
+    num: 'NJ420', dep: '23:01', arr: '09:59+1', dur: '10h 58min', stops: 'Direct (overnight)',
+    mapQ: 'Munich+Hauptbahnhof',
+    seats: [
+      {n:'Vani',c:'423 (4xBerth)',s:'101'},{n:'Anju',c:'425 (4xBerth)',s:'102'},{n:'Mary',c:'(4xBerth)',s:'103'},
+      {n:'Rosie',c:'(4xBerth)',s:'104'},{n:'Anna',c:'425 (4xBerth)',s:'81'},{n:'Vivian',c:'',s:'82'},
+      {n:'Elisha',c:'',s:'83'},{n:'Leia',c:'',s:'84'},{n:'Anoop',c:'425',s:'91'},
+      {n:'Miller',c:'',s:'92'},{n:'Shankar',c:'',s:'93'},{n:'Shiv',c:'425',s:'101'},{n:'Bhadra',c:'',s:'102'},
+    ]
+  },
+  {
+    date: '11 Jul', from: 'Amsterdam Centraal', to: 'London St Pancras Intl', type: 'Eurostar',
+    num: 'ES9125', dep: '08:40', arr: '11:57', dur: '4h 52min', stops: 'Direct ⚠️ Arrive 1hr early!',
+    mapQ: 'Amsterdam+Centraal+station',
+    seats: [
+      {n:'Anoop',c:'6',s:'25'},{n:'Anju',c:'6',s:'26'},{n:'Miller',c:'6',s:'31'},
+      {n:'Shankar',c:'6',s:'32'},{n:'Vani',c:'6',s:'33'},{n:'Mary',c:'6',s:'35'},
+      {n:'Rosie',c:'6',s:'36'},{n:'Elisha',c:'7',s:'65'},{n:'Shiv',c:'7',s:'66'},
+      {n:'Leia',c:'7',s:'71'},{n:'Bhadra',c:'7',s:'72'},{n:'Vivian',c:'7',s:'73'},{n:'Anna',c:'7',s:'74'},
+    ]
+  },
+];
+
+function buildTrains() {
+  const container = document.getElementById('trainList');
+  trains.forEach(t => {
+    const seatsHTML = t.seats.map(s => `
+      <div class="seat-item">
+        <div class="seat-name">${s.n}</div>
+        <div class="seat-num">C${s.c} · S${s.s}</div>
+      </div>`).join('');
+
+    const div = document.createElement('div');
+    div.style.marginBottom = '8px';
+    div.innerHTML = `
+      <div class="train-card" style="margin:12px 16px 0;">
+        <div class="train-header">${t.date} · ${t.type}</div>
+        <div class="train-route">
+          <span>${t.from}</span>
+          <span class="train-arrow">→</span>
+          <span>${t.to}</span>
+        </div>
+        <div class="train-details">
+          <span>🚂 ${t.num}</span>
+          <span>⏰ ${t.dep} → ${t.arr}</span>
+          <span>⏱ ${t.dur}</span>
+        </div>
+        <div style="margin-top:6px;font-size:11px;color:rgba(255,255,255,0.5);">🔁 ${t.stops}</div>
+      </div>
+      <div class="seats-section" style="margin:0 16px;border-radius:0 0 12px 12px;">
+        <div class="seats-title">🎫 Seat Assignments</div>
+        <div class="seats-grid">${seatsHTML}</div>
+        <a href="https://maps.google.com/?q=${t.mapQ}" target="_blank" style="display:inline-block;margin-top:10px;font-size:11px;color:var(--sky);">🗺 Directions to station →</a>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+/* ── BUILD HOTELS ── */
+const hotels = [
+  { city: 'Paris', flag: '🇫🇷', name: 'Airbnb — Home in Pantin', dates: '26 Jun – 28 Jun · 2 nights', checkin: 'Check check-in times', stars: 'Airbnb', link: 'https://www.airbnb.com.au/trips/v1/reservation-details/ro/RESERVATION2_CHECKIN/HMEBP8KJXB', notes: 'Early check-in surcharge may apply. Home for the whole group!' },
+  { city: 'Interlaken', flag: '🇨🇭', name: 'Residence Jungfrau', dates: '28 Jun – 30 Jun · 2 nights', checkin: 'Standard time', stars: 'Booking.com', link: 'https://www.booking.com/hotel/ch/residence-jungfrau.en-us.html', notes: 'Beautiful alpine property. Stunning mountain views!' },
+  { city: 'Zurich', flag: '🇨🇭', name: 'B&B Hotel Zurich Airport Rumlang', dates: '30 Jun – 2 Jul · 2 nights', checkin: '2pm check-in', stars: '3 Star', link: 'https://www.hotel-bb.com/en/hotel/zurich-airport-rumlang', notes: 'Airport area hotel. 30 min to city centre. Convenient for early morning train.' },
+  { city: 'Salzburg', flag: '🇦🇹', name: 'Best Western Hotel am Walserberg', dates: '2 Jul – 4 Jul · 2 nights', checkin: 'Standard', stars: '3 Star', link: 'https://room-res.com/CustomerQuote/Peterson_Travel?id=23af277f-47d9-469e-a381-9b230635f6a3', notes: 'Uber to Old Town ~30 min. Perfect base for Salzburg.' },
+  { city: 'Vienna', flag: '🇦🇹', name: 'Garner Hotel Vienna Prinz Eugen by IHG', dates: '4 Jul – 6 Jul · 2 nights', checkin: '3pm check-in', stars: '4 Star', link: 'https://room-res.com/CustomerQuote/Peterson_Travel?id=fdc3e373-3e30-4485-b90b-49d5d77aecba', notes: '5 min walk from Wien HBF. Excellent location!' },
+  { city: 'Munich', flag: '🇩🇪', name: 'Classik Hotel Martinshof, Messe München', dates: '6 Jul – 9 Jul · 3 nights', checkin: '3pm check-in', stars: 'Classik', link: 'https://classik-hotel-collection.com/en/our-hotels/classik-hotel-martinshof-munich/', notes: '20 min from station. Riemer Park nearby. Night train departs 9 Jul.' },
+  { city: 'Amsterdam', flag: '🇳🇱', name: 'Best Western Amsterdam', dates: '9 Jul – 11 Jul · 2 nights', checkin: '3pm check-in', stars: '3 Star', link: 'https://www.bestwesternamsterdam.nl/en/', notes: '20 min from Amsterdam Centraal. Drop bags on arrival before check-in time.' },
+  { city: 'London', flag: '🇬🇧', name: 'Eurotraveller Hotel Premier Tower Bridge', dates: '11 Jul – 15 Jul · 4 nights', checkin: '2pm check-in', stars: '3 Star', link: 'https://room-res.com/CustomerQuote/Peterson_Travel?id=32b4da25-c10c-40cd-8ba0-a512be467409', notes: 'Tower Bridge area — great location! 20 min from St Pancras.' },
+];
+
+function buildHotels() {
+  const container = document.getElementById('hotelList');
+  hotels.forEach(h => {
+    const div = document.createElement('div');
+    div.className = 'hotel-card';
+    div.innerHTML = `
+      <div class="hotel-card-header">
+        <div class="hotel-emoji">${h.flag}</div>
+        <div>
+          <div class="hotel-title">${h.name}</div>
+          <div class="hotel-dates">${h.city} · ${h.dates}</div>
+        </div>
+      </div>
+      <div class="hotel-body">
+        <div class="hotel-detail-row">🕐 <span><strong>Check-in:</strong> ${h.checkin}</span></div>
+        <div class="hotel-detail-row">⭐ <span><strong>Rating:</strong> ${h.stars}</span></div>
+        <div class="hotel-detail-row">📝 <span>${h.notes}</span></div>
+        <a class="hotel-book-btn" href="${h.link}" target="_blank">🔗 View Booking / Details</a>
+        <a href="https://maps.google.com/?q=${encodeURIComponent(h.name+' '+h.city)}" target="_blank" style="display:block;text-align:center;margin-top:8px;font-size:12px;color:var(--sky);">🗺 Directions to Hotel →</a>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+/* ── INIT ── */
+buildItinerary();
+buildTrains();
+buildHotels();
+
+/* ════════════════════════════════════
+   BUDGET TRACKER — Clean Slate
+════════════════════════════════════ */
+const BUDGET_KEY = 'europe2026_budget_v2';
+
+const catConfig = {
+  tour:      { label:'Tours & Activities', icon:'🎭', barCls:'bar-tour',     pillCls:'cat-tour' },
+  food:      { label:'Food & Dining',      icon:'🍽️', barCls:'bar-food',     pillCls:'cat-food' },
+  transport: { label:'Local Transport',    icon:'🚌', barCls:'bar-transport', pillCls:'cat-transport' },
+  hotel:     { label:'Accommodation',      icon:'🏨', barCls:'bar-hotel',     pillCls:'cat-hotel' },
+  shopping:  { label:'Shopping',           icon:'🛍️', barCls:'bar-shopping',  pillCls:'cat-shopping' },
+  flight:    { label:'Flights',            icon:'✈️', barCls:'bar-flight',    pillCls:'cat-flight' },
+  other:     { label:'Other',              icon:'📦', barCls:'bar-other',     pillCls:'cat-other' },
+};
+
+function loadExpenses() {
+  try { return JSON.parse(localStorage.getItem(BUDGET_KEY) || '[]'); } catch(e) { return []; }
+}
+function saveExpenses(arr) {
+  try { localStorage.setItem(BUDGET_KEY, JSON.stringify(arr)); } catch(e) {}
+}
+
+function addExpense() {
+  const name   = document.getElementById('expName').value.trim();
+  const amount = parseFloat(document.getElementById('expAmount').value) || 0;
+  const cat    = document.getElementById('expCat').value;
+  const city   = document.getElementById('expCity').value.trim() || 'Trip';
+  if (!name || !amount) { alert('Please enter a description and amount.'); return; }
+  const expenses = loadExpenses();
+  expenses.push({ id: Date.now()+'', name, amount, cat, city, date: new Date().toLocaleDateString('en-AU',{day:'numeric',month:'short'}) });
+  saveExpenses(expenses);
+  document.getElementById('expName').value = '';
+  document.getElementById('expAmount').value = '';
+  document.getElementById('expCity').value = '';
+  renderBudget();
+}
+
+function deleteExpense(id) {
+  const expenses = loadExpenses().filter(e => e.id !== id);
+  saveExpenses(expenses);
+  renderBudget();
+}
+
+function renderBudget() {
+  const expenses = loadExpenses();
+  const total = expenses.reduce((s,e) => s + e.amount, 0);
+
+  document.getElementById('budgetTotalVal').textContent = '$' + total.toLocaleString('en-AU', {minimumFractionDigits:2, maximumFractionDigits:2});
+  document.getElementById('budgetTotalSub').textContent = expenses.length === 0 ? 'No expenses yet — start tracking below!' : expenses.length + ' expense' + (expenses.length === 1 ? '' : 's') + ' logged';
+  document.getElementById('budgetSpentLabel').textContent = 'Total: $' + total.toLocaleString('en-AU', {minimumFractionDigits:2}) + ' AUD';
+  document.getElementById('budgetBudgetLabel').textContent = expenses.length + ' item' + (expenses.length === 1 ? '' : 's');
+
+  // Animate bar up to total (relative to a soft cap of $3000 personal spend)
+  const softCap = Math.max(total * 1.5, 1000);
+  const pct = Math.min(100, Math.round((total / softCap) * 100));
+  document.getElementById('budgetBar').style.width = pct + '%';
+
+  // Category breakdown
+  const catTotals = {};
+  expenses.forEach(e => { catTotals[e.cat] = (catTotals[e.cat] || 0) + e.amount; });
+  const catEl = document.getElementById('categoryBreakdown');
+  if (Object.keys(catTotals).length === 0) {
+    catEl.innerHTML = '<div style="padding:12px;text-align:center;color:var(--muted);font-size:13px;background:white;border-radius:12px;">Add expenses below to see your breakdown 👇</div>';
+  } else {
+    const maxCat = Math.max(...Object.values(catTotals), 1);
+    catEl.innerHTML = Object.entries(catTotals).sort((a,b)=>b[1]-a[1]).map(([cat, amt]) => {
+      const cfg = catConfig[cat] || catConfig.other;
+      const barW = Math.round((amt/maxCat)*100);
+      return `<div class="expense-card">
+        <div class="expense-header">
+          <div class="expense-icon">${cfg.icon}</div>
+          <div class="expense-meta">
+            <div class="expense-name">${cfg.label}</div>
+            <span class="cat-pill ${cfg.pillCls}">${cat}</span>
+          </div>
+          <div><div class="expense-amount">$${amt.toLocaleString('en-AU',{minimumFractionDigits:2})}</div></div>
+        </div>
+        <div class="expense-bar-row">
+          <div class="expense-mini-bar"><div class="expense-mini-fill ${cfg.barCls}" style="width:${barW}%"></div></div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // Expense list
+  const listEl = document.getElementById('expenseList');
+  if (expenses.length === 0) {
+    listEl.innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted);font-size:13px;background:white;border-radius:12px;">No expenses yet! 🌍<br><span style="font-size:12px;">Tap the form above to log your first one.</span></div>';
+  } else {
+    listEl.innerHTML = expenses.slice().reverse().map(e => {
+      const cfg = catConfig[e.cat] || catConfig.other;
+      return `<div class="expense-card">
+        <div class="expense-header">
+          <div class="expense-icon">${cfg.icon}</div>
+          <div class="expense-meta">
+            <div class="expense-name">${e.name}</div>
+            <div class="expense-cat">${e.city} · ${e.date} · <span class="cat-pill ${cfg.pillCls}">${e.cat}</span></div>
+          </div>
+          <div style="text-align:right;">
+            <div class="expense-amount">$${e.amount.toLocaleString('en-AU',{minimumFractionDigits:2})}</div>
+            <button class="del-btn" onclick="deleteExpense('${e.id}')">🗑</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+}
+
+renderBudget();
+
+
+/* ════════════════════════════════════
+   CURRENCY CONVERTER — Live Rates
+════════════════════════════════════ */
+const CURRENCIES = [
+  { code:'EUR', flag:'🇪🇺', name:'Euro',              country:'France · Austria · Germany · Netherlands', symbol:'€' },
+  { code:'GBP', flag:'🇬🇧', name:'British Pound',     country:'United Kingdom', symbol:'£' },
+  { code:'CHF', flag:'🇨🇭', name:'Swiss Franc',       country:'Switzerland', symbol:'Fr' },
+  { code:'MYR', flag:'🇲🇾', name:'Malaysian Ringgit', country:'Malaysia (Transit KL)', symbol:'RM' },
+];
+
+let liveRates = {}; // currency code → 1 unit = X AUD
+
+async function fetchRates() {
+  try {
+    // Use open.er-api.com (free, no key needed for basic use)
+    const res = await fetch('https://open.er-api.com/v6/latest/AUD');
+    const data = await res.json();
+    if (data && data.rates) {
+      // data.rates[code] = how many of that currency per 1 AUD
+      // We want: 1 unit of currency = X AUD → invert
+      CURRENCIES.forEach(c => {
+        if (data.rates[c.code]) {
+          liveRates[c.code] = 1 / data.rates[c.code];
+        }
+      });
+      const updated = new Date().toLocaleTimeString('en-AU', {hour:'2-digit',minute:'2-digit'});
+      document.getElementById('rateTimestamp').textContent = `✅ Live rates · Updated ${updated} local time`;
+      renderRateCards();
+      quickConvert();
+    }
+  } catch(e) {
+    // Fallback rates (approximate mid-2025)
+    liveRates = { EUR: 1.72, GBP: 2.05, CHF: 1.80, MYR: 0.32 };
+    document.getElementById('rateTimestamp').textContent = '⚠️ Using approximate rates (offline) — connect to update';
+    renderRateCards();
+    quickConvert();
+  }
+}
+
+function renderRateCards() {
+  const container = document.getElementById('rateCards');
+  container.innerHTML = CURRENCIES.map(c => {
+    const rate = liveRates[c.code];
+    if (!rate) return '';
+    const ex100 = (100 * rate).toFixed(2);
+    const ex50  = (50  * rate).toFixed(2);
+    const ex10  = (10  * rate).toFixed(2);
+
+    return `<div style="background:white;border-radius:14px;box-shadow:var(--shadow);border:1px solid var(--border);overflow:hidden;">
+      <div style="background:var(--navy);padding:12px 16px;display:flex;align-items:center;gap:10px;">
+        <span style="font-size:26px;">${c.flag}</span>
+        <div style="flex:1;">
+          <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:white;">${c.code} — ${c.name}</div>
+          <div style="font-size:11px;color:var(--gold-light);margin-top:1px;">${c.country}</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:900;color:var(--gold);">A$${rate.toFixed(4)}</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.5);">per 1 ${c.symbol}</div>
+        </div>
+      </div>
+      <div style="padding:12px 16px;">
+        <div style="font-size:11px;font-weight:600;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">Quick Reference</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+          ${[[10,ex10],[50,ex50],[100,ex100]].map(([amt,aud]) => `
+          <div style="background:var(--cream);border-radius:8px;padding:8px;text-align:center;">
+            <div style="font-size:11px;color:var(--muted);">${c.symbol}${amt}</div>
+            <div style="font-weight:700;color:var(--navy);font-size:13px;">A$${aud}</div>
+          </div>`).join('')}
+        </div>
+        <!-- Custom converter row -->
+        <div style="display:flex;gap:8px;align-items:center;margin-top:10px;">
+          <input type="number" placeholder="${c.symbol} amount" class="form-input"
+            style="flex:1;" oninput="convertCard(this, '${c.code}')" id="card_${c.code}"/>
+          <div style="font-size:13px;color:var(--muted);">=</div>
+          <div style="flex:1;background:var(--cream);border-radius:8px;padding:9px 11px;font-weight:700;font-size:13px;color:var(--navy);" id="cardResult_${c.code}">A$ —</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function convertCard(input, code) {
+  const rate = liveRates[code];
+  const val = parseFloat(input.value);
+  const el = document.getElementById('cardResult_' + code);
+  if (el) el.textContent = (!isNaN(val) && rate) ? 'A$' + (val * rate).toFixed(2) : 'A$ —';
+}
+
+function quickConvert() {
+  const amount = parseFloat(document.getElementById('convAmount').value);
+  const code   = document.getElementById('convCurrency').value;
+  const rate   = liveRates[code];
+  const audEl  = document.getElementById('convAUD');
+  const rateEl = document.getElementById('convRate');
+  if (!isNaN(amount) && rate) {
+    const aud = (amount * rate).toFixed(2);
+    audEl.textContent = 'A$' + parseFloat(aud).toLocaleString('en-AU', {minimumFractionDigits:2});
+    const cur = CURRENCIES.find(c=>c.code===code);
+    rateEl.textContent = `1 ${cur ? cur.symbol : code} = A$${rate.toFixed(4)}`;
+  } else {
+    audEl.textContent = '—';
+    rateEl.textContent = rate ? `1 unit = A$${rate.toFixed(4)}` : 'Loading...';
+  }
+}
+
+// Kick off rate fetch
+fetchRates();
+
+
+/* ════════════════════════════════════
+   PACKING LIST
+════════════════════════════════════ */
+const PACK_KEY = 'europe2026_packing';
+
+const packData = [
+  {
+    cat: '📄 Documents & Money', id: 'docs', items: [
+      { id:'p1', label:'Passport', note:'Valid 6+ months beyond return', important:true },
+      { id:'p2', label:'Travel Insurance docs', note:'Print & digital copy', important:true },
+      { id:'p3', label:'Flight itinerary printout', important:true },
+      { id:'p4', label:'Hotel booking confirmations', important:true },
+      { id:'p5', label:'Eurail pass / tickets', important:true },
+      { id:'p6', label:'Euros (€) cash', note:'For FR, CH, AT, DE, NL' },
+      { id:'p7', label:'British Pounds (£) cash', note:'For UK' },
+      { id:'p8', label:'Credit/debit card (notify bank)', important:true },
+      { id:'p9', label:'International power adapter', note:'Type C & G (UK)' },
+      { id:'p10', label:'Copies of passport (email to self)', important:true },
+      { id:'p11', label:'Emergency contact list' },
+      { id:'p12', label:'Travel app downloaded (this one! 😄)' },
+    ]
+  },
+  {
+    cat: '🧥 Clothing — Essentials', id: 'clothes', items: [
+      { id:'c1', label:'Light t-shirts / tops (7–8)', note:'Mix of casual & smart' },
+      { id:'c2', label:'Long sleeve tops (3)', note:'Layering for Swiss Alps' },
+      { id:'c3', label:'Jeans / trousers (2–3)' },
+      { id:'c4', label:'Shorts (2)', note:'For hot days in Vienna, Munich' },
+      { id:'c5', label:'Light summer dresses / skirts', note:'For ladies — versatile!' },
+      { id:'c6', label:'Smart outfit for Moulin Rouge', note:'Dress up!', important:true },
+      { id:'c7', label:'Smart casual for Mozart Concert', important:true },
+      { id:'c8', label:'Warm fleece / jumper', note:'Swiss Alps can be 10°C cooler!', important:true },
+      { id:'c9', label:'Waterproof light jacket', note:'London & Amsterdam can drizzle', important:true },
+      { id:'c10', label:'Pyjamas / loungewear' },
+      { id:'c11', label:'Underwear (8–10 pairs)' },
+      { id:'c12', label:'Socks (8 pairs)' },
+      { id:'c13', label:'Swimwear', note:'Hotel pools, lake days' },
+      { id:'c14', label:'Scarf / light wrap', note:'Evenings & churches' },
+    ]
+  },
+  {
+    cat: '👟 Footwear', id: 'shoes', items: [
+      { id:'s1', label:'Comfortable walking shoes/sneakers', note:'YOUR MOST IMPORTANT ITEM!', important:true },
+      { id:'s2', label:'Smart shoes / heels (1 pair)', note:'For shows & nice dinners' },
+      { id:'s3', label:'Sandals / thongs', note:'For casual days, hostels' },
+      { id:'s4', label:'Waterproof shoes or hiking boots', note:'Swiss Alps, Lauterbrunnen', important:true },
+    ]
+  },
+  {
+    cat: '🧴 Toiletries & Health', id: 'toiletries', items: [
+      { id:'t1', label:'Toothbrush & toothpaste' },
+      { id:'t2', label:'Shampoo & conditioner (travel size)' },
+      { id:'t3', label:'Body wash / soap' },
+      { id:'t4', label:'Deodorant' },
+      { id:'t5', label:'Sunscreen SPF 50+', note:'Alps UV is intense!', important:true },
+      { id:'t6', label:'Moisturiser & lip balm' },
+      { id:'t7', label:'Feminine hygiene products' },
+      { id:'t8', label:'Prescription medications', note:'With doctor\'s letter', important:true },
+      { id:'t9', label:'Paracetamol / Ibuprofen' },
+      { id:'t10', label:'Antihistamines' },
+      { id:'t11', label:'Band-aids & blister pads', note:'Lots of walking!', important:true },
+      { id:'t12', label:'Hand sanitiser' },
+      { id:'t13', label:'Tissues / wet wipes' },
+      { id:'t14', label:'Insect repellent', note:'For Amsterdam canals at dusk' },
+    ]
+  },
+  {
+    cat: '📱 Tech & Gadgets', id: 'tech', items: [
+      { id:'g1', label:'Phone + charger', important:true },
+      { id:'g2', label:'Portable power bank (10,000mAh+)', important:true },
+      { id:'g3', label:'Earphones / AirPods', note:'For long flights & trains' },
+      { id:'g4', label:'Camera + memory cards', note:'So many photo moments!' },
+      { id:'g5', label:'Laptop / tablet (if needed)' },
+      { id:'g6', label:'International SIM or roaming plan activated', important:true },
+      { id:'g7', label:'Downloaded offline maps (Google Maps)' },
+      { id:'g8', label:'Google Translate app downloaded' },
+      { id:'g9', label:'Streaming downloads for flights', note:'Netflix/Spotify offline' },
+    ]
+  },
+  {
+    cat: '🎒 Bags & Luggage', id: 'bags', items: [
+      { id:'b1', label:'Main suitcase (checked)', note:'Under airline weight limit', important:true },
+      { id:'b2', label:'Day backpack / tote', note:'Essential for sightseeing days' },
+      { id:'b3', label:'Small crossbody/bum bag', note:'Pickpocket protection in cities', important:true },
+      { id:'b4', label:'Luggage locks', note:'For train stations & storage' },
+      { id:'b5', label:'Luggage tags with contact info', important:true },
+      { id:'b6', label:'Packing cubes', note:'Life-changing for organisation' },
+      { id:'b7', label:'Reusable shopping bag', note:'For markets & souvenirs' },
+      { id:'b8', label:'Dry bag / waterproof pouch', note:'Canal cruise, lake days' },
+    ]
+  },
+  {
+    cat: '✨ Extras & Nice-to-Haves', id: 'extras', items: [
+      { id:'e1', label:'Travel pillow & eye mask', note:'Night train Munich→Amsterdam!', important:true },
+      { id:'e2', label:'Earplugs', note:'Hostels, night trains, snorers 😅' },
+      { id:'e3', label:'Small umbrella / poncho', note:'Compact, fits in day bag' },
+      { id:'e4', label:'Reusable water bottle', note:'Save money, stay hydrated' },
+      { id:'e5', label:'Snacks for flights/trains', note:'Muesli bars, nuts etc.' },
+      { id:'e6', label:'Journal / travel diary', note:'To capture memories!' },
+      { id:'e7', label:'Laundry bag', note:'Separate dirties from cleans' },
+      { id:'e8', label:'Harry Potter costume item 🧙', note:'For Warner Bros Studios!', important:true },
+      { id:'e9', label:'Gifts for people at home', note:'Buy en route!' },
+      { id:'e10', label:'Zip-lock bags (various sizes)', note:'Liquids for flights, wet items' },
+    ]
+  },
+];
+
+function loadPacking() {
+  try { return JSON.parse(localStorage.getItem(PACK_KEY) || '{}'); } catch(e) { return {}; }
+}
+function savePacking(obj) {
+  try { localStorage.setItem(PACK_KEY, JSON.stringify(obj)); } catch(e) {}
+}
+
+function togglePackItem(id) {
+  const state = loadPacking();
+  state[id] = !state[id];
+  savePacking(state);
+  renderPacking();
+}
+function resetPacking() {
+  if (confirm('Reset all packing items? This will uncheck everything.')) {
+    savePacking({});
+    renderPacking();
+  }
+}
+
+function renderPacking() {
+  const state = loadPacking();
+  const totalItems = packData.reduce((s,c) => s + c.items.length, 0);
+  const checkedItems = packData.reduce((s,c) => s + c.items.filter(i => state[i.id]).length, 0);
+  const pct = Math.round((checkedItems / totalItems) * 100);
+
+  document.getElementById('packPct').textContent = pct + '%';
+  document.getElementById('packTitle').textContent =
+    pct === 0 ? "Let's start packing!" :
+    pct < 30 ? "Just getting started 🧳" :
+    pct < 60 ? "Making progress! 💪" :
+    pct < 90 ? "Almost ready! 🌟" :
+    pct < 100 ? "Nearly there! 🎉" : "All packed! Bon Voyage! 🎊";
+  document.getElementById('packSub').textContent = `${checkedItems} of ${totalItems} items packed`;
+
+  const container = document.getElementById('packCategories');
+  container.innerHTML = packData.map(cat => {
+    const catChecked = cat.items.filter(i => state[i.id]).length;
+    const allDone = catChecked === cat.items.length;
+    const itemsHTML = cat.items.map(item => {
+      const checked = !!state[item.id];
+      return `<div class="pack-item${checked?' checked':''}" onclick="togglePackItem('${item.id}')">
+        <div class="pack-checkbox">${checked ? '✓' : ''}</div>
+        <div style="flex:1">
+          <div class="pack-item-label">${item.label}</div>
+          ${item.note ? `<div class="pack-item-note">${item.note}</div>` : ''}
+        </div>
+        ${item.important ? '<span class="pack-item-important">⚠️</span>' : ''}
+      </div>`;
+    }).join('');
+    return `<div class="pack-category${allDone?' open':''}">
+      <div class="pack-cat-header" onclick="this.parentElement.classList.toggle('open')">
+        <div class="pack-cat-icon">${cat.cat.split(' ')[0]}</div>
+        <div class="pack-cat-name">${cat.cat.split(' ').slice(1).join(' ')}</div>
+        <div class="pack-cat-progress">${catChecked}/${cat.items.length}</div>
+        <div class="pack-cat-chevron">▼</div>
+      </div>
+      <div class="pack-items">${itemsHTML}</div>
+    </div>`;
+  }).join('');
+}
+
+renderPacking();
+</script>
+</body>
+</html>
